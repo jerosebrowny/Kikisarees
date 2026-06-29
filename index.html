@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiKi – Premium Saree Collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal: #1c1c1e;
+      --charcoal-mid: #2d2d30;
+      --charcoal-light: #3a3a3c;
+      --white: #ffffff;
+      --off-white: #f8f7f5;
+      --cream: #f2ede8;
+      --gold: #c9a96e;
+      --gold-light: #e8c98a;
+      --text-muted: #6b6b6b;
+      --border: #e0dbd4;
+      --shadow: 0 4px 24px rgba(28,28,30,0.10);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--off-white); color: var(--charcoal); }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--charcoal);
+      color: var(--gold);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 10;
+    }
+    .topbar .delivery-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, #c9a96e22, #e8c98a33);
+      border: 1px solid var(--gold);
+      border-radius: 20px; padding: 3px 16px;
+      animation: pulse-glow 2s infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { box-shadow: 0 0 0 0 #c9a96e44; }
+      50%      { box-shadow: 0 0 0 6px #c9a96e00; }
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar-main {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(28,28,30,0.07);
+    }
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 700;
+      color: var(--charcoal);
+      text-decoration: none; letter-spacing: -0.5px;
+    }
+    .brand-logo span { color: var(--gold); }
+    .search-bar {
+      display: flex; align-items: center;
+      border: 2px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+      transition: border-color .2s;
+      background: var(--off-white);
+    }
+    .search-bar:focus-within { border-color: var(--gold); }
+    .search-bar input {
+      border: none; background: transparent;
+      padding: 10px 14px; font-size: 14px; flex: 1;
+      outline: none; font-family: var(--font-body);
+    }
+    .search-bar button {
+      background: var(--charcoal); color: var(--white);
+      border: none; padding: 10px 18px; cursor: pointer;
+      font-size: 15px; transition: background .2s;
+    }
+    .search-bar button:hover { background: var(--gold); }
+    .nav-icon-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--charcoal); font-size: 20px;
+      position: relative; padding: 6px;
+      transition: color .2s;
+    }
+    .nav-icon-btn:hover { color: var(--gold); }
+    .badge-count {
+      position: absolute; top: 0; right: 0;
+      background: var(--gold); color: var(--charcoal);
+      border-radius: 50%; width: 18px; height: 18px;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-cats { background: var(--charcoal); padding: 0; }
+    .nav-cats .nav-link {
+      color: #ccc !important; font-size: 13px;
+      padding: 10px 16px !important; transition: color .2s;
+      white-space: nowrap;
+    }
+    .nav-cats .nav-link:hover, .nav-cats .nav-link.active { color: var(--gold) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #3a2a1a 100%);
+      min-height: 520px; position: relative;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1400&q=80') center/cover;
+      opacity: .18;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 64px);
+      color: var(--white); line-height: 1.1;
+      font-weight: 700;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: #ccc; font-size: 16px; max-width: 460px; line-height: 1.7; }
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: var(--charcoal); border: none;
+      padding: 13px 32px; border-radius: 8px;
+      font-weight: 600; font-size: 15px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px #c9a96e66;
+      color: var(--charcoal);
+    }
+    .btn-outline-gold {
+      border: 2px solid var(--gold); color: var(--gold);
+      background: transparent; padding: 11px 28px;
+      border-radius: 8px; font-weight: 600; font-size: 15px;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: all .2s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--charcoal); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 32px;
+    }
+    .hero-stat span { display: block; }
+    .hero-stat .num { font-size: 24px; font-weight: 700; color: var(--gold); }
+    .hero-stat .lbl { font-size: 12px; color: #aaa; }
+
+    /* ─── SECTION TITLES ─── */
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 36px);
+      color: var(--charcoal); font-weight: 700;
+    }
+    .section-head p { color: var(--text-muted); font-size: 15px; }
+    .gold-line {
+      width: 56px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 12px auto 0; border-radius: 2px;
+    }
+
+    /* ─── FILTER SIDEBAR ─── */
+    .filter-panel {
+      background: var(--white); border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px; position: sticky; top: 80px;
+    }
+    .filter-panel h5 {
+      font-family: var(--font-display); font-size: 18px;
+      font-weight: 600; margin-bottom: 20px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .filter-group { margin-bottom: 22px; }
+    .filter-group label {
+      font-weight: 600; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--text-muted); margin-bottom: 10px;
+      display: block;
+    }
+    .filter-group .form-check-label { font-size: 14px; cursor: pointer; }
+    .price-range input[type=range] {
+      accent-color: var(--gold); width: 100%;
+    }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .color-swatch {
+      width: 28px; height: 28px; border-radius: 50%;
+      cursor: pointer; border: 2px solid transparent;
+      transition: transform .2s, border-color .2s;
+    }
+    .color-swatch:hover, .color-swatch.active {
+      transform: scale(1.2); border-color: var(--charcoal);
+    }
+
+    /* ─── PRODUCT CARD ─── */
+    .product-card {
+      background: var(--white); border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden; transition: box-shadow .25s, transform .25s;
+      cursor: pointer; position: relative;
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .product-card .card-img-wrap {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+    .product-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s;
+    }
+    .product-card:hover img { transform: scale(1.06); }
+    .product-card .wishlist-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: white; border: none; border-radius: 50%;
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 8px #0002;
+      font-size: 16px; color: #ccc;
+      transition: color .2s, transform .2s;
+    }
+    .product-card .wishlist-btn:hover, .product-card .wishlist-btn.active { color: #e53935; transform: scale(1.15); }
+    .product-card .badge-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--charcoal); color: var(--gold);
+      font-size: 10px; font-weight: 700; padding: 3px 10px;
+      border-radius: 4px; letter-spacing: 0.5px;
+    }
+    .product-card .card-body { padding: 14px 16px 16px; }
+    .product-card .saree-name {
+      font-size: 14px; font-weight: 600;
+      color: var(--charcoal); margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .product-card .saree-type {
+      font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
+    }
+    .product-card .price-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .product-card .price { font-size: 16px; font-weight: 700; color: var(--charcoal); }
+    .product-card .price-old { font-size: 13px; color: #aaa; text-decoration: line-through; }
+    .product-card .discount { font-size: 12px; color: #2e7d32; font-weight: 600; }
+    .stars { color: var(--gold); font-size: 12px; }
+    .product-card .add-cart-btn {
+      width: 100%; margin-top: 12px;
+      background: var(--charcoal); color: var(--white);
+      border: none; border-radius: 8px; padding: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .product-card .add-cart-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* ─── BEST SELLERS BANNER ─── */
+    .bestseller-banner {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2a1e0a 100%);
+      border-radius: 16px; padding: 24px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+    }
+    .bestseller-banner h3 {
+      font-family: var(--font-display);
+      color: var(--gold); font-size: 22px; font-weight: 700;
+      margin: 0;
+    }
+    .bestseller-banner p { color: #ccc; font-size: 13px; margin: 4px 0 0; }
+
+    /* ─── TYPES STRIP ─── */
+    .type-card {
+      background: var(--white); border-radius: 12px;
+      border: 1px solid var(--border); overflow: hidden;
+      cursor: pointer; transition: box-shadow .2s, transform .2s;
+      text-align: center;
+    }
+    .type-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .type-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .type-card .type-name {
+      padding: 12px 8px; font-weight: 600; font-size: 13px;
+      color: var(--charcoal);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section { background: var(--charcoal); padding: 64px 0; }
+    .testimonials-section .section-head h2 { color: var(--white); }
+    .testimonials-section .section-head p { color: #aaa; }
+    .testimonial-card {
+      background: var(--charcoal-mid); border-radius: 14px;
+      padding: 28px; border: 1px solid #3a3a3c;
+      height: 100%;
+    }
+    .testimonial-card .stars { font-size: 15px; margin-bottom: 12px; }
+    .testimonial-card p {
+      color: #ddd; font-size: 14px; line-height: 1.7;
+      font-style: italic; margin-bottom: 20px;
+    }
+    .testimonial-card .reviewer {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; color: var(--charcoal);
+    }
+    .reviewer-name { font-weight: 600; color: var(--white); font-size: 14px; }
+    .reviewer-city { font-size: 12px; color: #888; }
+    .testimonial-slider .carousel-indicators button {
+      background-color: var(--gold) !important;
+      width: 8px; height: 8px; border-radius: 50%; border: none;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal); color: #ccc;
+      padding: 56px 0 24px; border-top: 1px solid var(--charcoal-light);
+    }
+    footer h5 {
+      font-family: var(--font-display);
+      color: var(--gold); font-size: 18px; margin-bottom: 20px;
+    }
+    footer p, footer a { font-size: 14px; color: #aaa; line-height: 1.8; }
+    footer a { text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--gold); }
+    footer .map-frame {
+      border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--charcoal-light);
+    }
+    footer .footer-divider {
+      border-color: var(--charcoal-light); margin: 32px 0 20px;
+    }
+    .footer-bottom { font-size: 13px; color: #666; }
+
+    /* ─── MOBILE FILTER OFFCANVAS ─── */
+    .filter-toggle-mobile {
+      display: none;
+      background: var(--charcoal); color: white;
+      border: none; border-radius: 8px; padding: 10px 18px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    /* ─── CART DRAWER ─── */
+    .cart-overlay {
+      display: none; position: fixed; inset: 0;
+      background: #0007; z-index: 999;
+    }
+    .cart-overlay.open { display: block; }
+    .cart-drawer {
+      position: fixed; top: 0; right: -420px;
+      width: min(420px, 100vw); height: 100vh;
+      background: var(--white); z-index: 1000;
+      box-shadow: -4px 0 32px #0003;
+      transition: right .3s ease;
+      display: flex; flex-direction: column;
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-drawer .cart-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-drawer .cart-head h5 {
+      font-family: var(--font-display); font-size: 20px;
+      font-weight: 700; margin: 0; color: var(--charcoal);
+    }
+    .cart-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .cart-empty { text-align: center; color: var(--text-muted); padding: 60px 0; }
+    .cart-empty i { font-size: 48px; color: var(--border); }
+    .cart-item {
+      display: flex; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item img {
+      width: 70px; height: 90px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 14px; font-weight: 600; }
+    .cart-item-price { font-size: 15px; font-weight: 700; color: var(--charcoal); margin-top: 4px; }
+    .cart-item-remove { color: #e53935; background: none; border: none; cursor: pointer; font-size: 13px; }
+    .cart-footer {
+      padding: 20px 24px; border-top: 1px solid var(--border);
+      background: var(--off-white);
+    }
+    .cart-total { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+
+    /* ─── NOTIFICATION TOAST ─── */
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .filter-sidebar { display: none; }
+      .filter-toggle-mobile { display: flex; align-items: center; gap: 8px; }
+    }
+    @media (max-width: 767px) {
+      .hero { min-height: 320px; padding: 32px 0 !important; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 14px; }
+      .hero-stats { gap: 16px; margin-top: 20px; }
+      .hero-stat .num { font-size: 18px; }
+      .hero-stat .lbl { font-size: 11px; }
+      .bestseller-banner { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .bestseller-banner h3 { font-size: 17px; }
+      footer .map-frame iframe { height: 180px; }
+      .section-head h2 { font-size: 22px; }
+      .brand-logo { font-size: 22px; }
+      .search-bar input { font-size: 13px; padding: 8px 10px; }
+      .search-bar button { padding: 8px 12px; }
+      .nav-icon-btn { font-size: 17px; padding: 4px; }
+      .badge-count { width: 15px; height: 15px; font-size: 9px; }
+      .product-card .card-body { padding: 10px 12px 12px; }
+      .product-card .saree-name { font-size: 12px; }
+      .product-card .price { font-size: 14px; }
+      .product-card .price-old { font-size: 11px; }
+      .product-card .add-cart-btn { font-size: 12px; padding: 8px; }
+      .topbar { font-size: 11px; padding: 6px 10px; }
+      .topbar .delivery-badge { padding: 2px 10px; font-size: 11px; }
+    }
+    @media (max-width: 575px) {
+      .nav-cats { overflow-x: auto; flex-wrap: nowrap; }
+      .nav-cats::-webkit-scrollbar { height: 0; }
+      .hero-stats { gap: 12px; }
+      .hero-stat .num { font-size: 16px; }
+      .d-flex.flex-wrap.gap-3.mt-4 { gap: 10px !important; }
+      .btn-gold, .btn-outline-gold { padding: 10px 20px; font-size: 13px; }
+      .type-card .type-name { font-size: 12px; padding: 8px 4px; }
+    }
+    .offcanvas-filter .filter-panel {
+      position: static; border: none; box-shadow: none; padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP DELIVERY BADGE -->
+<div class="topbar">
+  <span class="delivery-badge">
+    <i class="fas fa-truck"></i>
+    🇮🇳 FREE Delivery Available All Over India — Every Pin Code Covered!
+    <i class="fas fa-star"></i>
+  </span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-main">
+  <div class="container">
+    <div class="row align-items-center g-2">
+      <div class="col-auto">
+        <a href="index.html" class="brand-logo">Ki<span>Ki</span></a>
+      </div>
+      <div class="col">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search sarees by type, color, occasion…" />
+          <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="col-auto d-flex align-items-center gap-2">
+        <button class="nav-icon-btn" onclick="openWishlist()" title="Wishlist">
+          <i class="fas fa-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button class="nav-icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" title="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Category bar -->
+  <div class="nav-cats mt-2">
+    <div class="container">
+      <div class="d-flex nav-cats">
+        <a href="#" class="nav-link active" onclick="filterCategory('all')">All Sarees</a>
+        <a href="#" class="nav-link" onclick="filterCategory('silk')">Silk Sarees</a>
+        <a href="#" class="nav-link" onclick="filterCategory('cotton')">Cotton Sarees</a>
+        <a href="#" class="nav-link" onclick="filterCategory('kanchipuram')">Kanchipuram</a>
+        <a href="#" class="nav-link" onclick="filterCategory('banarasi')">Banarasi</a>
+        <a href="#" class="nav-link" onclick="filterCategory('designer')">Designer</a>
+        <a href="#" class="nav-link" onclick="filterCategory('wedding')">Wedding</a>
+        <a href="#" class="nav-link" onclick="filterCategory('casual')">Casual Wear</a>
+        <a href="#" class="nav-link" onclick="filterCategory('embroidery')">Embroidery</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU OFFCANVAS -->
+<div class="offcanvas offcanvas-start" id="mobileMenu">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title"><span style="font-family:var(--font-display);font-weight:700">Ki<span style="color:var(--gold)">Ki</span></span></h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush">
+      <a href="#" class="list-group-item list-group-item-action">All Sarees</a>
+      <a href="#" class="list-group-item list-group-item-action">Silk Sarees</a>
+      <a href="#" class="list-group-item list-group-item-action">Kanchipuram</a>
+      <a href="#" class="list-group-item list-group-item-action">Banarasi</a>
+      <a href="#" class="list-group-item list-group-item-action">Designer</a>
+      <a href="#" class="list-group-item list-group-item-action">Wedding</a>
+      <a href="#" class="list-group-item list-group-item-action">Casual Wear</a>
+    </div>
+    <hr/>
+    <div class="d-flex gap-3 mt-2">
+      <button class="btn btn-outline-secondary flex-fill" onclick="openWishlist()"><i class="fas fa-heart me-2"></i>Wishlist</button>
+      <button class="btn btn-dark flex-fill" onclick="openCart()"><i class="fas fa-bag-shopping me-2"></i>Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero py-5">
+  <div class="container">
+    <div class="hero-content">
+      <p style="color:var(--gold);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">
+        ✦ New Collection 2025
+      </p>
+      <h1>Where Tradition<br>Meets <span>Elegance</span></h1>
+      <p class="mt-3">Explore over 2,000+ authentic handcrafted sarees — Kanchipuram silk, Banarasi weaves, designer georgettes and more. Delivered to every doorstep across India.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="#products" class="btn-gold">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+        <a href="#types" class="btn-outline-gold">Browse Collections</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num">2,500+</span><span class="lbl">Sarees</span></div>
+        <div class="hero-stat"><span class="num">50K+</span><span class="lbl">Happy Customers</span></div>
+        <div class="hero-stat"><span class="num">28</span><span class="lbl">States Delivered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAREE TYPES -->
+<section class="py-5 bg-white" id="types">
+  <div class="container">
+    <div class="section-head">
+      <h2>Shop by Saree Type</h2>
+      <p>Discover authentic weaves from every corner of India</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="row g-3" id="typesGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="py-5" id="bestsellers">
+  <div class="container">
+    <div class="bestseller-banner">
+      <div>
+        <h3>🏆 Our Best Selling Products</h3>
+        <p>These all are our best selling products — loved by thousands of customers across India</p>
+      </div>
+      <a href="#products" class="btn-gold">View All</a>
+    </div>
+    <div class="row g-3" id="bestsellerGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ALL PRODUCTS WITH FILTER -->
+<section class="py-5 bg-white" id="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>All Sarees</h2>
+      <p>Filter and find your perfect saree</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="row g-4">
+      <!-- FILTER SIDEBAR -->
+      <div class="col-lg-3 filter-sidebar">
+        <div class="filter-panel">
+          <h5><i class="fas fa-sliders-h me-2"></i>Filter</h5>
+
+          <div class="filter-group">
+            <label>Saree Type</label>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="silk" id="fSilk" onchange="applyFilters()"><label class="form-check-label" for="fSilk">Silk</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="cotton" id="fCotton" onchange="applyFilters()"><label class="form-check-label" for="fCotton">Cotton</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="kanchipuram" id="fKanchi" onchange="applyFilters()"><label class="form-check-label" for="fKanchi">Kanchipuram</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="banarasi" id="fBanarasi" onchange="applyFilters()"><label class="form-check-label" for="fBanarasi">Banarasi</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="designer" id="fDesigner" onchange="applyFilters()"><label class="form-check-label" for="fDesigner">Designer</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="wedding" id="fWedding" onchange="applyFilters()"><label class="form-check-label" for="fWedding">Wedding</label></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Price Range</label>
+            <input type="range" class="price-range" id="priceRange" min="500" max="50000" value="50000" step="500" oninput="updatePriceLabel(this.value);applyFilters()"/>
+            <div class="d-flex justify-content-between mt-1">
+              <small>₹500</small><small id="priceLabel">₹50,000</small>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Color</label>
+            <div class="color-swatches">
+              <div class="color-swatch" style="background:#c0392b" title="Red" onclick="toggleColor('red',this)"></div>
+              <div class="color-swatch" style="background:#27ae60" title="Green" onclick="toggleColor('green',this)"></div>
+              <div class="color-swatch" style="background:#2980b9" title="Blue" onclick="toggleColor('blue',this)"></div>
+              <div class="color-swatch" style="background:#f39c12" title="Yellow" onclick="toggleColor('yellow',this)"></div>
+              <div class="color-swatch" style="background:#8e44ad" title="Purple" onclick="toggleColor('purple',this)"></div>
+              <div class="color-swatch" style="background:#e67e22" title="Orange" onclick="toggleColor('orange',this)"></div>
+              <div class="color-swatch" style="background:#1c1c1e" title="Black" onclick="toggleColor('black',this)"></div>
+              <div class="color-swatch" style="background:#ecf0f1;border:1px solid #ccc" title="White" onclick="toggleColor('white',this)"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Occasion</label>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="wedding" id="oWedding" onchange="applyFilters()"><label class="form-check-label" for="oWedding">Wedding</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="festival" id="oFestival" onchange="applyFilters()"><label class="form-check-label" for="oFestival">Festival</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="party" id="oParty" onchange="applyFilters()"><label class="form-check-label" for="oParty">Party Wear</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" value="casual" id="oCasual" onchange="applyFilters()"><label class="form-check-label" for="oCasual">Casual</label></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Sort By</label>
+            <select class="form-select form-select-sm" id="sortBy" onchange="applyFilters()">
+              <option value="popular">Most Popular</option>
+              <option value="priceLow">Price: Low to High</option>
+              <option value="priceHigh">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+
+          <button class="btn btn-sm btn-outline-secondary w-100" onclick="clearFilters()">
+            <i class="fas fa-times me-1"></i>Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="col-lg-9">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+          <button class="filter-toggle-mobile" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+            <i class="fas fa-sliders-h"></i> Filters
+          </button>
+          <span id="resultCount" class="text-muted" style="font-size:14px">Showing all sarees</span>
+          <select class="form-select form-select-sm d-lg-none" style="width:160px" id="sortByMobile" onchange="applyFilters()">
+            <option value="popular">Most Popular</option>
+            <option value="priceLow">Price ↑</option>
+            <option value="priceHigh">Price ↓</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="row g-3" id="productGrid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE FILTER OFFCANVAS -->
+<div class="offcanvas offcanvas-start offcanvas-filter" id="filterOffcanvas">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">Filters</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="filter-panel">
+      <div class="filter-group">
+        <label>Saree Type</label>
+        <div class="form-check"><input class="form-check-input" type="checkbox" onchange="applyFilters()"><label class="form-check-label">Silk</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" onchange="applyFilters()"><label class="form-check-label">Cotton</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" onchange="applyFilters()"><label class="form-check-label">Kanchipuram</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" onchange="applyFilters()"><label class="form-check-label">Banarasi</label></div>
+      </div>
+      <div class="filter-group">
+        <label>Price Range</label>
+        <input type="range" class="price-range" min="500" max="50000" value="50000" step="500" oninput="updatePriceLabel(this.value)"/>
+        <div class="d-flex justify-content-between mt-1"><small>₹500</small><small>₹50,000</small></div>
+      </div>
+      <button class="btn btn-dark w-100 mt-3" data-bs-dismiss="offcanvas">Apply Filters</button>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>What Our Customers Say</h2>
+      <p>Real reviews from real saree lovers across India</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide testimonial-slider" data-bs-ride="carousel" data-bs-interval="3500">
+      <div class="carousel-inner" id="testimonialInner">
+        <!-- rendered by JS -->
+      </div>
+      <div class="carousel-indicators" id="testimonialIndicators"></div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span style="background:var(--gold);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-chevron-left" style="color:var(--charcoal)"></i>
+        </span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span style="background:var(--gold);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-chevron-right" style="color:var(--charcoal)"></i>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <!-- LEFT: Address -->
+      <div class="col-lg-4 col-md-6">
+        <h5>Our Store</h5>
+        <div class="brand-logo mb-3" style="font-size:22px">Ki<span style="color:var(--gold)">Ki</span></div>
+        <p>Your trusted destination for authentic handwoven sarees since 2005. Bringing India's finest textile traditions to your doorstep.</p>
+        <div class="mt-3">
+          <p><i class="fas fa-map-marker-alt me-2" style="color:var(--gold)"></i>42, Silk Market Road, T. Nagar<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chennai – 600017, Tamil Nadu</p>
+          <p><i class="fas fa-phone me-2" style="color:var(--gold)"></i>+91 98765 43210</p>
+          <p><i class="fas fa-envelope me-2" style="color:var(--gold)"></i>hello@kiki.in</p>
+          <p><i class="fas fa-clock me-2" style="color:var(--gold)"></i>Mon–Sat: 9:00 AM – 8:00 PM</p>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+          <a href="#" style="color:var(--gold);font-size:20px"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color:var(--gold);font-size:20px"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color:var(--gold);font-size:20px"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" style="color:var(--gold);font-size:20px"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- CENTER: About -->
+      <div class="col-lg-4 col-md-6">
+        <h5>About KiKi</h5>
+        <p>Founded in 2005, KiKi is a family-owned saree business rooted in the rich textile heritage of Tamil Nadu. We work directly with master weavers from Kanchipuram, Varanasi, and Surat to bring you sarees that carry generations of craftsmanship.</p>
+        <p class="mt-2">Our mission is simple: preserve the art of handwoven sarees while making them accessible to every woman across India.</p>
+        <div class="mt-4">
+          <p class="mb-1" style="font-weight:600;color:var(--gold)">Quick Links</p>
+          <div class="row">
+            <div class="col-6">
+              <a href="#">About Us</a><br>
+              <a href="#">Our Weavers</a><br>
+              <a href="#">Collections</a><br>
+              <a href="#">Blog</a>
+            </div>
+            <div class="col-6">
+              <a href="#">Size Guide</a><br>
+              <a href="#">Care Instructions</a><br>
+              <a href="#">Returns Policy</a><br>
+              <a href="#">Track Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Map -->
+      <div class="col-lg-4 col-md-12">
+        <h5>Find Us</h5>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.8240596989474!2d80.23083!3d13.04039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52678b0e3db4c1%3A0x6ec1a7b41f2a2f86!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1712500000000"
+            width="100%" height="220" style="border:0;display:block"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+        <div class="mt-4">
+          <p style="font-weight:600;color:var(--gold)">Pan-India Delivery</p>
+          <p>We deliver to all 28 states and 8 Union Territories. Free shipping on orders above ₹1,999.</p>
+          <div class="d-flex gap-2 flex-wrap mt-2">
+            <span class="badge" style="background:var(--charcoal-light);color:var(--gold)">📦 Free Delivery ₹1999+</span>
+            <span class="badge" style="background:var(--charcoal-light);color:var(--gold)">✅ Easy Returns</span>
+            <span class="badge" style="background:var(--charcoal-light);color:var(--gold)">🔒 Secure Payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center footer-bottom gap-2">
+      <span>© 2025 KiKi. All rights reserved.</span>
+      <span>Made with ❤️ in Tamil Nadu, India</span>
+      <div class="d-flex gap-3">
+        <a href="#" style="color:#666;font-size:13px">Privacy Policy</a>
+        <a href="#" style="color:#666;font-size:13px">Terms of Use</a>
+        <a href="#" style="color:#666;font-size:13px">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WISHLIST DRAWER -->
+<div class="cart-overlay" id="wishlistOverlay" onclick="closeWishlist()"></div>
+<div class="cart-drawer" id="wishlistDrawer">
+  <div class="cart-head">
+    <h5><i class="fas fa-heart me-2" style="color:#e53935"></i>Your Wishlist</h5>
+    <button onclick="closeWishlist()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#666">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="cart-body" id="wishlistBody">
+    <div class="cart-empty">
+      <i class="fas fa-heart d-block mb-3"></i>
+      <p>Your wishlist is empty</p>
+      <small>Like products to save them here!</small>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h5><i class="fas fa-shopping-bag me-2" style="color:var(--gold)"></i>Your Cart</h5>
+    <button onclick="closeCart()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#666">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-bag d-block mb-3"></i>
+      <p>Your cart is empty</p>
+      <small>Add some beautiful sarees!</small>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total d-flex justify-content-between">
+      <span>Total:</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <a href="checkout.html" class="btn-gold d-block text-center mb-2">Proceed to Checkout</a>
+    <button class="btn btn-outline-secondary w-100 btn-sm" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const TYPES = [
+  { name:'Kanchipuram Silk', img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=75', cat:'kanchipuram' },
+  { name:'Banarasi Silk',    img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=75', cat:'banarasi' },
+  { name:'Cotton Sarees',    img:'https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=400&q=75', cat:'cotton' },
+  { name:'Designer Sarees',  img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75', cat:'designer' },
+  { name:'Wedding Sarees',   img:'https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=400&q=75', cat:'wedding' },
+  { name:'Georgette',        img:'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=400&q=75', cat:'silk' },
+];
+
+const SAREES = [
+  { id:1,  name:'Pure Kanchipuram Gold Silk',  type:'kanchipuram', price:8500,  mrp:12000, img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=75',  rating:4.8, reviews:342, tag:'Bestseller', color:'gold',   occasion:'wedding', bestseller:true },
+  { id:2,  name:'Royal Banarasi Zari',          type:'banarasi',    price:7200,  mrp:10500, img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=75',  rating:4.7, reviews:218, tag:'Top Rated', color:'red',    occasion:'wedding', bestseller:true },
+  { id:3,  name:'Handwoven Cotton Kuppadam',    type:'cotton',      price:1850,  mrp:2800,  img:'https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=400&q=75',  rating:4.5, reviews:189, tag:'New', color:'green', occasion:'casual', bestseller:false },
+  { id:4,  name:'Bridal Designer Red Silk',     type:'designer',    price:15000, mrp:22000, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75',     rating:4.9, reviews:97,  tag:'Premium', color:'red',  occasion:'wedding', bestseller:true },
+  { id:5,  name:'Festive Patola Silk',          type:'silk',        price:9800,  mrp:14000, img:'https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=400&q=75',  rating:4.6, reviews:155, tag:'Trending', color:'purple', occasion:'festival', bestseller:false },
+  { id:6,  name:'Chanderi Embroidery',          type:'designer',    price:3200,  mrp:4800,  img:'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=400&q=75',  rating:4.4, reviews:204, tag:'', color:'blue',   occasion:'party', bestseller:false },
+  { id:7,  name:'South Silk Temple Border',     type:'silk',        price:5500,  mrp:8000,  img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=75',  rating:4.7, reviews:311, tag:'Bestseller', color:'orange', occasion:'festival', bestseller:true },
+  { id:8,  name:'Linen Casual Ikkat',           type:'cotton',      price:1200,  mrp:1900,  img:'https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=400&q=75',  rating:4.3, reviews:88,  tag:'', color:'yellow', occasion:'casual', bestseller:false },
+  { id:9,  name:'Mysore Crepe Silk',            type:'silk',        price:4200,  mrp:6000,  img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=75',  rating:4.6, reviews:142, tag:'', color:'green',  occasion:'party', bestseller:false },
+  { id:10, name:'Uppada Pure Silk',             type:'kanchipuram', price:11000, mrp:16000, img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75',     rating:4.8, reviews:267, tag:'Premium', color:'gold', occasion:'wedding', bestseller:true },
+  { id:11, name:'Organza Floral Drape',         type:'designer',    price:2800,  mrp:4200,  img:'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=400&q=75',  rating:4.4, reviews:73,  tag:'New', color:'white', occasion:'party', bestseller:false },
+  { id:12, name:'Bandhani Gajji Silk',          type:'banarasi',    price:6800,  mrp:9500,  img:'https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=400&q=75',  rating:4.7, reviews:196, tag:'Trending', color:'red', occasion:'festival', bestseller:true },
+];
+
+const TESTIMONIALS = [
+  [
+    { name:'Priya Sharma', city:'Mumbai', text:'Absolutely stunning Kanchipuram silk! The zari work is exquisite and the delivery was faster than expected. I wore it for my sister\'s wedding and received so many compliments. Will definitely order again!', rating:5, init:'P' },
+    { name:'Ananya Krishnan', city:'Chennai', text:'The quality is unmatched! I ordered a Banarasi silk saree and it was exactly as shown. The packaging was beautiful too — felt like receiving a gift. KiKi has become my go-to saree store.', rating:5, init:'A' },
+    { name:'Deepa Nair', city:'Kochi', text:'Ordered from Kerala and was pleasantly surprised by the quick delivery. The cotton saree is perfect for daily wear — soft, breathable and the colours haven\'t faded even after multiple washes.', rating:4, init:'D' },
+  ],
+  [
+    { name:'Meera Patel', city:'Ahmedabad', text:'My mother loved her birthday gift — a beautiful Patola silk from KiKi. The authenticity and craftsmanship remind her of traditional sarees. KiKi is the best!!', rating:5, init:'M' },
+    { name:'Sunitha Rao', city:'Hyderabad', text:'Excellent customer service. I had a query about size and the team responded immediately on WhatsApp. The saree arrived well-packaged and is even prettier in person. 10/10 would recommend!', rating:5, init:'S' },
+    { name:'Lakshmi Devi', city:'Coimbatore', text:'Very happy with my purchase. The bridal silk is gorgeous and was a perfect fit for my budget. Free delivery was a huge bonus. Looking forward to shopping more sarees for festivals!', rating:4, init:'L' },
+  ],
+  [
+    { name:'Ranjini Arun', city:'Bangalore', text:'I\'ve shopped from multiple online saree stores but KiKi stands apart. The colour accuracy in photos is spot on — no surprises when the parcel arrived. Authentic weaves, great prices!', rating:5, init:'R' },
+    { name:'Kavitha Menon', city:'Thiruvananthapuram', text:'The Chanderi embroidery saree is breathtaking. Every detail is so precisely crafted. Received it within 3 days even to Kerala. The whole experience was seamless from browsing to delivery.', rating:5, init:'K' },
+    { name:'Bhavana Singh', city:'Delhi', text:'First time ordering a saree online and I was nervous, but KiKi made it super easy. Their WhatsApp chat helped me choose the right fabric. The saree is beautiful and arrived safely!', rating:4, init:'B' },
+  ]
+];
+
+// ─── STATE ──────────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem('kiki_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('kiki_wishlist') || '[]');
+let activeColors = [];
+let activeCategoryFilter = 'all';
+
+// ─── INIT ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderTypes();
+  renderBestsellers();
+  renderProducts(SAREES);
+  renderTestimonials();
+  updateCounts();
+});
+
+// ─── TYPES ───────────────────────────────────────────────
+function renderTypes() {
+  document.getElementById('typesGrid').innerHTML = TYPES.map(t => `
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="type-card" onclick="filterCategory('${t.cat}')">
+        <img src="${t.img}" alt="${t.name}" loading="lazy">
+        <div class="type-name">${t.name}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── BESTSELLERS ─────────────────────────────────────────
+function renderBestsellers() {
+  const bs = SAREES.filter(s => s.bestseller).slice(0, 3);
+  document.getElementById('bestsellerGrid').innerHTML = bs.map(s => `<div class="col-6 col-sm-6 col-md-4">${productCardHTML(s)}</div>`).join('');
+}
+
+// ─── PRODUCTS ────────────────────────────────────────────
+function renderProducts(list) {
+  const grid = document.getElementById('productGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-12 text-center py-5 text-muted"><i class="fas fa-search fa-3x mb-3 d-block"></i>No sarees match your filters.</div>`;
+    document.getElementById('resultCount').textContent = '0 results';
+    return;
+  }
+  grid.innerHTML = list.map(s => `<div class="col-6 col-sm-6 col-md-4">${productCardHTML(s)}</div>`).join('');
+  document.getElementById('resultCount').textContent = `Showing ${list.length} sarees`;
+}
+
+function productCardHTML(s) {
+  const disc = Math.round((1 - s.price/s.mrp)*100);
+  const inWish = wishlist.includes(s.id);
+  return `
+    <div class="product-card" onclick="goToProduct(${s.id})">
+      <div class="card-img-wrap">
+        <img src="${s.img}" alt="${s.name}" loading="lazy">
+        ${s.tag ? `<div class="badge-tag">${s.tag}</div>` : ''}
+        <button class="wishlist-btn ${inWish?'active':''}" onclick="toggleWishlist(event,${s.id},this)">
+          <i class="${inWish?'fas':'far'} fa-heart"></i>
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="saree-type">${s.type.charAt(0).toUpperCase()+s.type.slice(1)} Saree</div>
+        <div class="saree-name">${s.name}</div>
+        <div class="stars">${'★'.repeat(Math.floor(s.rating))}${'☆'.repeat(5-Math.floor(s.rating))} <span style="color:#888;font-size:11px">(${s.reviews})</span></div>
+        <div class="price-row mt-1">
+          <span class="price">₹${s.price.toLocaleString('en-IN')}</span>
+          <span class="price-old">₹${s.mrp.toLocaleString('en-IN')}</span>
+          <span class="discount">${disc}% off</span>
+        </div>
+        <button class="add-cart-btn" onclick="addToCart(event,${s.id})">
+          <i class="fas fa-shopping-bag me-1"></i>Add to Cart
+        </button>
+      </div>
+    </div>`;
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────
+function goToProduct(id) {
+  window.location.href = `product.html?id=${id}`;
+}
+
+// ─── FILTERS ─────────────────────────────────────────────
+function filterCategory(cat) {
+  activeCategoryFilter = cat;
+  document.querySelectorAll('.nav-cats .nav-link').forEach(l => l.classList.remove('active'));
+  event && event.target.classList.add('active');
+  applyFilters();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function applyFilters() {
+  let list = [...SAREES];
+  // Category
+  if (activeCategoryFilter !== 'all') list = list.filter(s => s.type === activeCategoryFilter || s.occasion === activeCategoryFilter);
+  // Type checkboxes
+  const typeChecked = [...document.querySelectorAll('#products .form-check-input[type=checkbox]:checked')].map(c => c.value).filter(v => ['silk','cotton','kanchipuram','banarasi','designer','wedding'].includes(v));
+  if (typeChecked.length) list = list.filter(s => typeChecked.includes(s.type) || typeChecked.includes(s.occasion));
+  // Price
+  const maxPrice = parseInt(document.getElementById('priceRange').value || 50000);
+  list = list.filter(s => s.price <= maxPrice);
+  // Color
+  if (activeColors.length) list = list.filter(s => activeColors.includes(s.color));
+  // Sort
+  const sort = document.getElementById('sortBy').value;
+  if (sort === 'priceLow') list.sort((a,b) => a.price - b.price);
+  else if (sort === 'priceHigh') list.sort((a,b) => b.price - a.price);
+  else if (sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+  renderProducts(list);
+}
+
+function updatePriceLabel(v) {
+  document.getElementById('priceLabel').textContent = '₹'+parseInt(v).toLocaleString('en-IN');
+}
+function clearFilters() {
+  document.querySelectorAll('#products .form-check-input').forEach(c => c.checked = false);
+  document.getElementById('priceRange').value = 50000;
+  updatePriceLabel(50000);
+  activeColors = [];
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  activeCategoryFilter = 'all';
+  document.getElementById('sortBy').value = 'popular';
+  renderProducts(SAREES);
+}
+function toggleColor(color, el) {
+  el.classList.toggle('active');
+  if (activeColors.includes(color)) activeColors = activeColors.filter(c => c !== color);
+  else activeColors.push(color);
+  applyFilters();
+}
+
+// ─── SEARCH ──────────────────────────────────────────────
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q) { renderProducts(SAREES); return; }
+  const list = SAREES.filter(s => s.name.toLowerCase().includes(q) || s.type.toLowerCase().includes(q));
+  renderProducts(list);
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key==='Enter') doSearch(); });
+});
+
+// ─── CART ────────────────────────────────────────────────
+function addToCart(e, id) {
+  e.stopPropagation();
+  const saree = SAREES.find(s => s.id === id);
+  if (!cart.find(c => c.id === id)) {
+    cart.push({...saree, qty:1});
+    saveCart(); updateCounts(); renderCartBody();
+    showToast(`<i class="fas fa-check-circle me-2"></i>"${saree.name}" added to cart!`, 'success');
+  } else {
+    showToast('Already in cart!', 'info');
+  }
+}
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  saveCart(); updateCounts(); renderCartBody();
+}
+function saveCart() { localStorage.setItem('kiki_cart', JSON.stringify(cart)); }
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  renderCartBody();
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+function renderCartBody() {
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-bag d-block mb-3"></i><p>Your cart is empty</p><small>Add some beautiful sarees!</small></div>`;
+    footer.style.display = 'none'; return;
+  }
+  body.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <img src="${c.img}" alt="${c.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">₹${c.price.toLocaleString('en-IN')}</div>
+        <button class="cart-item-remove mt-1" onclick="removeFromCart(${c.id})"><i class="fas fa-trash-alt me-1"></i>Remove</button>
+      </div>
+    </div>`).join('');
+  const total = cart.reduce((s,c) => s+c.price, 0);
+  document.getElementById('cartTotal').textContent = '₹'+total.toLocaleString('en-IN');
+  footer.style.display = 'block';
+}
+
+// ─── WISHLIST ────────────────────────────────────────────
+function toggleWishlist(e, id, btn) {
+  e.stopPropagation();
+  const saree = SAREES.find(s => s.id === id);
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(w => w !== id);
+    btn.classList.remove('active');
+    btn.innerHTML = '<i class="far fa-heart"></i>';
+    showToast('Removed from wishlist', 'info');
+  } else {
+    wishlist.push(id);
+    btn.classList.add('active');
+    btn.innerHTML = '<i class="fas fa-heart"></i>';
+    showToast(`Added to wishlist ❤️`, 'success');
+  }
+  localStorage.setItem('kiki_wishlist', JSON.stringify(wishlist));
+  updateCounts();
+}
+function openWishlist() {
+  document.getElementById('wishlistOverlay').classList.add('open');
+  document.getElementById('wishlistDrawer').classList.add('open');
+  renderWishlistBody();
+}
+function closeWishlist() {
+  document.getElementById('wishlistOverlay').classList.remove('open');
+  document.getElementById('wishlistDrawer').classList.remove('open');
+}
+function renderWishlistBody() {
+  const body = document.getElementById('wishlistBody');
+  const items = SAREES.filter(s => wishlist.includes(s.id));
+  if (!items.length) {
+    body.innerHTML = `<div class="cart-empty"><i class="fas fa-heart d-block mb-3" style="font-size:48px;color:#eee"></i><p>Your wishlist is empty</p><small>Like products to save them here!</small></div>`;
+    return;
+  }
+  body.innerHTML = items.map(s => `
+    <div class="cart-item">
+      <img src="${s.img}" alt="${s.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${s.name}</div>
+        <div class="cart-item-price">₹${s.price.toLocaleString('en-IN')}</div>
+        <div class="d-flex gap-2 mt-1">
+          <button class="cart-item-remove" onclick="removeFromWishlist(${s.id})"><i class="fas fa-heart-broken me-1"></i>Remove</button>
+          <button style="background:var(--charcoal);color:white;border:none;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer" onclick="addToCart(event,${s.id})"><i class="fas fa-shopping-bag me-1"></i>Add to Cart</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function removeFromWishlist(id) {
+  wishlist = wishlist.filter(w => w !== id);
+  localStorage.setItem('kiki_wishlist', JSON.stringify(wishlist));
+  updateCounts();
+  renderWishlistBody();
+  // update heart icon in product cards if visible
+  document.querySelectorAll(`.wishlist-btn`).forEach(btn => {
+    const onclick = btn.getAttribute('onclick') || '';
+    if (onclick.includes(','+id+',') || onclick.includes(','+id+')')) {
+      btn.classList.remove('active');
+      btn.innerHTML = '<i class="far fa-heart"></i>';
+    }
+  });
+}
+function updateCounts() {
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('wishlistCount').textContent = wishlist.length;
+}
+
+// ─── TESTIMONIALS ────────────────────────────────────────
+function renderTestimonials() {
+  const inner = document.getElementById('testimonialInner');
+  const indicators = document.getElementById('testimonialIndicators');
+  inner.innerHTML = TESTIMONIALS.map((group, gi) => `
+    <div class="carousel-item ${gi===0?'active':''}">
+      <div class="row g-4 pb-5">
+        ${group.map(t => `
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card">
+              <div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+              <p>"${t.text}"</p>
+              <div class="reviewer">
+                <div class="reviewer-avatar">${t.init}</div>
+                <div>
+                  <div class="reviewer-name">${t.name}</div>
+                  <div class="reviewer-city">${t.city}</div>
+                </div>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+  indicators.innerHTML = TESTIMONIALS.map((_,i) => `
+    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="${i}" ${i===0?'class="active"':''}></button>`).join('');
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+function showToast(msg, type='success') {
+  const bg = type==='success' ? '#2e7d32' : '#1565c0';
+  const id = 'toast_'+Date.now();
+  const el = document.createElement('div');
+  el.id = id;
+  el.style.cssText = `background:${bg};color:white;padding:12px 20px;border-radius:10px;font-size:14px;margin-top:8px;box-shadow:0 4px 16px #0004;animation:slideUp .3s ease;`;
+  el.innerHTML = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+</script>
+</body>
+</html>

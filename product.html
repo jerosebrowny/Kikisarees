@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product – KiKi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal: #1c1c1e;
+      --charcoal-mid: #2d2d30;
+      --charcoal-light: #3a3a3c;
+      --white: #ffffff;
+      --off-white: #f8f7f5;
+      --cream: #f2ede8;
+      --gold: #c9a96e;
+      --gold-light: #e8c98a;
+      --text-muted: #6b6b6b;
+      --border: #e0dbd4;
+      --shadow: 0 4px 24px rgba(28,28,30,0.10);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --green: #2e7d32;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--off-white); color: var(--charcoal); }
+
+    /* ─── TOPBAR ─── */
+    .topbar { background: var(--charcoal); color: var(--gold); text-align: center; padding: 7px 16px; font-size: 13px; font-weight: 500; }
+
+    /* ─── NAVBAR ─── */
+    .navbar-main { background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(28,28,30,0.07); }
+    .brand-logo { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--charcoal); text-decoration: none; }
+    .brand-logo span { color: var(--gold); }
+    .nav-icon-btn { background: none; border: none; cursor: pointer; color: var(--charcoal); font-size: 20px; position: relative; padding: 6px; transition: color .2s; }
+    .nav-icon-btn:hover { color: var(--gold); }
+    .badge-count { position: absolute; top: 0; right: 0; background: var(--gold); color: var(--charcoal); border-radius: 50%; width: 18px; height: 18px; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+    /* ─── BREADCRUMB ─── */
+    .breadcrumb-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
+    .breadcrumb-bar a { color: var(--text-muted); text-decoration: none; }
+    .breadcrumb-bar a:hover { color: var(--gold); }
+    .breadcrumb-bar .sep { margin: 0 8px; color: #ccc; }
+
+    /* ─── MAIN PRODUCT LAYOUT ─── */
+    .product-section { padding: 40px 0 60px; }
+
+    /* ─── IMAGE GALLERY ─── */
+    .gallery-wrap { position: sticky; top: 80px; }
+    .main-image-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--white); aspect-ratio: 3/4; position: relative; }
+    .main-image-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; cursor: zoom-in; }
+    .main-image-frame img.zoomed { transform: scale(1.5); cursor: zoom-out; }
+    .image-badge { position: absolute; top: 14px; left: 14px; background: var(--charcoal); color: var(--gold); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 4px; letter-spacing: 0.5px; }
+    .thumb-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .thumb { width: 70px; height: 90px; border-radius: 8px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color .2s, opacity .2s; opacity: .7; }
+    .thumb:hover, .thumb.active { border-color: var(--gold); opacity: 1; }
+    .view360-btn { position: absolute; bottom: 14px; right: 14px; background: rgba(28,28,30,.85); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(4px); display: flex; align-items: center; gap: 6px; }
+    .view360-wrap { display: none; width: 100%; height: 100%; position: absolute; inset: 0; background: var(--charcoal); flex-direction: column; align-items: center; justify-content: center; }
+    .view360-wrap.active { display: flex; }
+    .view360-circle { width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c9a96e55, #1c1c1e); border: 2px solid var(--gold); animation: spin360 6s linear infinite; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+    @keyframes spin360 { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+    .view360-label { color: var(--gold); font-size: 13px; margin-top: 16px; }
+    .view360-close { position: absolute; top: 12px; right: 12px; background: none; border: none; color: #aaa; font-size: 22px; cursor: pointer; }
+
+    /* ─── PRODUCT INFO ─── */
+    .product-info { padding-left: 8px; }
+    .product-tag { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+    .product-title { font-family: var(--font-display); font-size: clamp(20px, 3vw, 32px); font-weight: 700; line-height: 1.2; margin: 8px 0 12px; }
+    .rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .stars-big { color: var(--gold); font-size: 16px; }
+    .rating-num { font-weight: 700; font-size: 16px; }
+    .review-link { color: var(--gold); font-size: 13px; text-decoration: underline; cursor: pointer; }
+    .sold-count { font-size: 13px; color: var(--text-muted); }
+    .price-block { background: var(--cream); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+    .price-main { font-size: 32px; font-weight: 700; color: var(--charcoal); }
+    .price-mrp { font-size: 16px; color: #aaa; text-decoration: line-through; }
+    .price-disc { font-size: 16px; color: var(--green); font-weight: 600; }
+    .offer-tag { background: #e8f5e9; color: var(--green); border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; display: inline-block; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+    .option-label { font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 10px; }
+    .color-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .color-opt { width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; transition: transform .2s, border-color .2s; }
+    .color-opt:hover, .color-opt.active { border-color: var(--charcoal); transform: scale(1.15); }
+    .size-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .size-opt { padding: 8px 16px; border: 2px solid var(--border); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; background: var(--white); }
+    .size-opt:hover, .size-opt.active { border-color: var(--charcoal); background: var(--charcoal); color: white; }
+    .qty-control { display: flex; align-items: center; border: 2px solid var(--border); border-radius: 8px; width: fit-content; overflow: hidden; }
+    .qty-control button { background: var(--off-white); border: none; width: 40px; height: 40px; font-size: 18px; cursor: pointer; transition: background .2s; }
+    .qty-control button:hover { background: var(--gold); color: var(--charcoal); }
+    .qty-control span { width: 50px; text-align: center; font-size: 16px; font-weight: 700; }
+
+    /* ─── ACTION BUTTONS ─── */
+    .btn-cart { background: var(--charcoal); color: white; border: none; border-radius: 10px; padding: 14px 28px; font-size: 15px; font-weight: 600; cursor: pointer; flex: 1; transition: background .2s, transform .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-cart:hover { background: #111; transform: translateY(-2px); }
+    .btn-buy { background: linear-gradient(90deg, var(--gold), var(--gold-light)); color: var(--charcoal); border: none; border-radius: 10px; padding: 14px 28px; font-size: 15px; font-weight: 600; cursor: pointer; flex: 1; transition: transform .2s, box-shadow .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-buy:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #c9a96e66; }
+    .btn-wishlist { background: var(--white); color: var(--charcoal); border: 2px solid var(--border); border-radius: 10px; padding: 14px 18px; font-size: 18px; cursor: pointer; transition: all .2s; }
+    .btn-wishlist:hover, .btn-wishlist.active { border-color: #e53935; color: #e53935; }
+
+    /* ─── DELIVERY INFO ─── */
+    .delivery-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+    .delivery-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .delivery-row:last-child { border-bottom: none; }
+    .delivery-row .icon { font-size: 18px; color: var(--gold); width: 24px; flex-shrink: 0; margin-top: 2px; }
+    .delivery-row .info-text { font-size: 13px; }
+    .delivery-row .info-text strong { font-size: 14px; }
+
+    /* ─── SPEC CARD — PROFESSIONAL ─── */
+    .spec-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(28,28,30,0.07);
+    }
+    .spec-card-header {
+      background: linear-gradient(90deg, var(--charcoal), #2d2d30);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .spec-card-header h6 {
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 600;
+      margin: 0;
+    }
+    .spec-row {
+      display: flex;
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row:nth-child(even) { background: var(--off-white); }
+    .spec-key {
+      width: 40%;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .spec-val {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    /* ─── INCLUDES CARD ─── */
+    .includes-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(28,28,30,0.07);
+      height: fit-content;
+    }
+    .includes-card-header {
+      background: linear-gradient(90deg, #1a3a1a, #2a4a2a);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .includes-card-header h6 {
+      color: #81c784;
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 600;
+      margin: 0;
+    }
+    .includes-list { list-style: none; padding: 0; margin: 0; }
+    .includes-list li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px;
+      font-size: 13px; color: #333;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .includes-list li:last-child { border-bottom: none; }
+    .includes-list li .inc-icon { color: var(--green); font-size: 14px; flex-shrink: 0; }
+
+    /* ─── PRODUCT DETAILS TABS ─── */
+    .details-section { margin-top: 48px; }
+    .nav-tabs .nav-link { color: var(--text-muted); font-weight: 500; border: none; border-bottom: 2px solid transparent; padding: 12px 20px; }
+    .nav-tabs .nav-link.active { color: var(--charcoal); border-bottom-color: var(--gold); background: none; font-weight: 600; }
+    .tab-content { padding: 28px 0; }
+
+    /* ─── REVIEWS ─── */
+    .review-summary { background: var(--cream); border-radius: 12px; padding: 24px; margin-bottom: 28px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .avg-score { font-size: 56px; font-weight: 700; line-height: 1; font-family: var(--font-display); }
+    .avg-label { font-size: 13px; color: var(--text-muted); }
+    .rating-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .rating-bar .bar-track { flex: 1; height: 8px; background: #e0dbd4; border-radius: 4px; overflow: hidden; }
+    .rating-bar .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 4px; }
+    .review-card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; background: var(--white); }
+    .reviewer-info { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--charcoal); flex-shrink: 0; }
+    .review-stars { color: var(--gold); font-size: 14px; }
+    .review-date { font-size: 12px; color: #aaa; }
+    .verified-badge { font-size: 12px; color: var(--green); font-weight: 600; }
+    .review-text { font-size: 14px; line-height: 1.7; color: #444; margin-bottom: 10px; }
+    .review-photos { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .review-photo { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); cursor: pointer; transition: transform .2s; }
+    .review-photo:hover { transform: scale(1.08); }
+    .review-helpful { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+    .review-helpful button { background: none; border: 1px solid var(--border); padding: 3px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-left: 6px; }
+
+    /* ─── WRITE REVIEW ─── */
+    .write-review-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .write-review-box h6 {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .star-picker { display: flex; gap: 6px; margin-bottom: 14px; }
+    .star-picker i { font-size: 28px; color: #ddd; cursor: pointer; transition: color .15s; }
+    .star-picker i.lit, .star-picker i:hover ~ i { color: var(--gold); }
+    .star-picker i.lit ~ i { color: #ddd; }
+    .review-form-input { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-family: var(--font-body); resize: vertical; outline: none; transition: border-color .2s; }
+    .review-form-input:focus { border-color: var(--gold); }
+    .photo-upload-btn { border: 2px dashed var(--border); border-radius: 10px; padding: 14px 20px; cursor: pointer; font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; background: var(--off-white); transition: border-color .2s; margin-top: 10px; }
+    .photo-upload-btn:hover { border-color: var(--gold); color: var(--charcoal); }
+    .photo-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .photo-preview-item { position: relative; }
+    .photo-preview-item img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
+    .photo-preview-item .remove-photo { position: absolute; top: -6px; right: -6px; background: #e53935; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .btn-submit-review { background: var(--charcoal); color: white; border: none; border-radius: 8px; padding: 12px 28px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; transition: background .2s; }
+    .btn-submit-review:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* ─── PAYMENT — BUY NOW MODAL (Amazon/Flipkart style) ─── */
+    .pay-modal { display: none; position: fixed; inset: 0; background: #0008; z-index: 2000; align-items: center; justify-content: center; }
+    .pay-modal.open { display: flex; }
+    .pay-modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      width: min(520px, 96vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 16px 64px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .pay-modal-header {
+      background: linear-gradient(90deg, var(--charcoal), #2d2d30);
+      padding: 18px 24px;
+      border-radius: 16px 16px 0 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pay-modal-header h5 {
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 19px; margin: 0;
+    }
+    .pay-modal-close { background: none; border: none; color: #aaa; font-size: 22px; cursor: pointer; }
+    .pay-modal-close:hover { color: white; }
+    .pay-order-summary {
+      background: #f9f9f9;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .pay-order-img { width: 56px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .pay-order-name { font-size: 13px; font-weight: 600; }
+    .pay-order-price { font-size: 20px; font-weight: 700; color: var(--charcoal); margin-top: 2px; }
+    .pay-methods-wrap { padding: 18px 24px 8px; }
+    .pay-methods-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+    .pay-option-card {
+      display: flex; align-items: center; gap: 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--white);
+    }
+    .pay-option-card:hover { border-color: var(--gold); background: #fff8f0; }
+    .pay-option-card.selected { border-color: var(--gold); background: #fff8f0; }
+    .pay-option-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .pay-option-icon.gpay { background: #fff; border: 1px solid #e0e0e0; }
+    .pay-option-icon.phonepe { background: #5f259f; }
+    .pay-option-label { font-size: 15px; font-weight: 700; }
+    .pay-option-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+    .pay-radio { margin-left: auto; width: 20px; height: 20px; accent-color: var(--gold); }
+
+    /* ─── QR PANEL ─── */
+    .qr-panel {
+      display: none;
+      padding: 0 24px 20px;
+    }
+    .qr-panel.active { display: block; }
+    .qr-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: #fafafa;
+    }
+    .qr-svg-wrap {
+      width: 180px; height: 180px;
+      margin: 0 auto 12px;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .qr-upi-id { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+    .qr-upi-id span { font-weight: 700; color: var(--gold); }
+    .qr-steps { text-align: left; margin-top: 14px; }
+    .qr-steps li { font-size: 13px; color: #555; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 8px; }
+    .qr-steps li .step-num { background: var(--gold); color: var(--charcoal); border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .pay-confirm-btn {
+      width: calc(100% - 48px);
+      margin: 0 24px 20px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border: none; border-radius: 10px;
+      padding: 14px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+      color: var(--charcoal);
+    }
+    .pay-confirm-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #c9a96e55; }
+    .pay-secure-note { text-align: center; font-size: 12px; color: #aaa; padding-bottom: 16px; }
+    .pay-secure-note i { color: #4caf50; }
+
+    /* ─── RELATED PRODUCTS ─── */
+    .related-section { padding: 48px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-family: var(--font-display); font-size: clamp(22px, 3.5vw, 30px); }
+    .gold-line { width: 56px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin: 10px 0 0; border-radius: 2px; }
+    .product-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; transition: box-shadow .25s, transform .25s; cursor: pointer; position: relative; }
+    .product-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .product-card .card-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; }
+    .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .product-card:hover img { transform: scale(1.06); }
+    .product-card .wishlist-btn { position: absolute; top: 10px; right: 10px; background: white; border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px #0002; font-size: 14px; color: #ccc; transition: color .2s; }
+    .product-card .wishlist-btn.active, .product-card .wishlist-btn:hover { color: #e53935; }
+    .product-card .badge-tag { position: absolute; top: 10px; left: 10px; background: var(--charcoal); color: var(--gold); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .product-card .card-body { padding: 14px 16px 16px; }
+    .product-card .saree-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-card .saree-type { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .product-card .price { font-size: 15px; font-weight: 700; }
+    .product-card .price-old { font-size: 12px; color: #aaa; text-decoration: line-through; }
+    .product-card .add-cart-btn { width: 100%; margin-top: 10px; background: var(--charcoal); color: white; border: none; border-radius: 8px; padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .product-card .add-cart-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--charcoal); color: #ccc; padding: 40px 0 20px; }
+    footer .footer-bottom { font-size: 13px; color: #666; padding-top: 20px; border-top: 1px solid var(--charcoal-light); margin-top: 16px; }
+
+    /* ─── TOAST ─── */
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 3000; }
+
+    /* ─── MOBILE BUY BAR ─── */
+    .mobile-buy-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--border); padding: 12px 16px; z-index: 200; box-shadow: 0 -4px 16px #0002; }
+
+    /* ─── ORDER TRACKING PAGE ─── */
+    #trackingPage { display:none; position:fixed; inset:0; background:var(--off-white); z-index:5000; overflow-y:auto; }
+    .tracking-hero { background: linear-gradient(135deg, var(--charcoal) 0%, #2d2d30 100%); padding: 40px 20px 60px; text-align:center; position:relative; }
+    .tracking-hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:40px; background:var(--off-white); border-radius:40px 40px 0 0; }
+    .tracking-order-id { background: rgba(201,169,110,0.15); border: 1px solid var(--gold); border-radius: 30px; display:inline-block; padding: 6px 20px; font-size:13px; color:var(--gold); font-weight:600; margin-bottom:16px; }
+    .tracking-title { font-family: var(--font-display); font-size: clamp(22px,4vw,34px); color: white; margin-bottom:6px; }
+    .tracking-subtitle { color: #aaa; font-size:14px; }
+    .tracking-check { width:64px; height:64px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; margin: 0 auto 16px; animation: popIn .5s cubic-bezier(.26,1.6,.48,1) both; }
+    @keyframes popIn { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+    .tracking-body { padding: 0 16px 40px; max-width: 680px; margin: 0 auto; }
+    .tracking-card { background:white; border-radius:16px; border:1px solid var(--border); padding:24px; margin-bottom:20px; box-shadow: 0 2px 12px rgba(28,28,30,.07); }
+
+    /* Stepper */
+    .stepper { display:flex; flex-direction:column; gap:0; }
+    .step-item { display:flex; gap:16px; position:relative; }
+    .step-item:not(:last-child) .step-line { position:absolute; left:19px; top:40px; bottom:0; width:2px; background:var(--border); z-index:0; }
+    .step-item.done .step-line { background: linear-gradient(180deg, var(--gold), var(--gold-light)); }
+    .step-item.active .step-line { background: linear-gradient(180deg, var(--gold), var(--border)); }
+    .step-dot { width:40px; height:40px; border-radius:50%; border:3px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; background:white; z-index:1; transition: all .3s; }
+    .step-item.done .step-dot { border-color: var(--gold); background: linear-gradient(135deg, var(--gold), var(--gold-light)); color:var(--charcoal); }
+    .step-item.active .step-dot { border-color: var(--gold); background:white; color:var(--gold); box-shadow: 0 0 0 4px rgba(201,169,110,.2); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 4px rgba(201,169,110,.2);} 50%{box-shadow:0 0 0 8px rgba(201,169,110,.08);} }
+    .step-info { padding: 8px 0 28px; }
+    .step-label { font-weight:700; font-size:15px; color:var(--charcoal); }
+    .step-item.pending .step-label { color:#aaa; }
+    .step-item.pending .step-dot { opacity:.5; }
+    .step-desc { font-size:13px; color:var(--text-muted); margin-top:3px; }
+    .step-time { font-size:12px; color:var(--gold); font-weight:600; margin-top:4px; }
+
+    /* Contact Section */
+    .contact-section { background: var(--white); padding: 60px 0; border-top: 1px solid var(--border); }
+    .contact-info-card { background: var(--cream); border-radius: 14px; padding: 28px; height:100%; }
+    .contact-info-item { display:flex; gap:14px; align-items:flex-start; padding: 14px 0; border-bottom:1px solid var(--border); }
+    .contact-info-item:last-child { border-bottom:none; }
+    .contact-icon { width:42px; height:42px; border-radius:10px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display:flex; align-items:center; justify-content:center; color:var(--charcoal); font-size:16px; flex-shrink:0; }
+    .contact-map-frame { border-radius:14px; overflow:hidden; border:1px solid var(--border); height:340px; width:100%; }
+
+    /* Feedback Section */
+    .feedback-section { background: var(--off-white); padding: 60px 0; border-top:1px solid var(--border); }
+    .feedback-card { background:white; border-radius:16px; border:1px solid var(--border); padding:32px; max-width:640px; margin:0 auto; box-shadow:0 4px 24px rgba(28,28,30,.07); }
+    .emoji-options { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
+    .emoji-btn { background:var(--off-white); border:2px solid var(--border); border-radius:12px; padding:12px 18px; font-size:22px; cursor:pointer; transition:all .2s; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:68px; }
+    .emoji-btn span { font-size:11px; color:var(--text-muted); font-weight:600; }
+    .emoji-btn:hover, .emoji-btn.selected { border-color:var(--gold); background:#fff8f0; transform:translateY(-2px); }
+    .feedback-textarea { width:100%; border:2px solid var(--border); border-radius:10px; padding:12px 16px; font-size:14px; font-family:var(--font-body); resize:vertical; min-height:100px; outline:none; transition:border-color .2s; }
+    .feedback-textarea:focus { border-color:var(--gold); }
+    .btn-feedback-submit { background: linear-gradient(90deg, var(--gold), var(--gold-light)); color:var(--charcoal); border:none; border-radius:10px; padding:13px 32px; font-size:15px; font-weight:700; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:8px; }
+    .btn-feedback-submit:hover { transform:translateY(-2px); box-shadow:0 8px 24px #c9a96e55; }
+
+    /* Testimonials */
+    .testimonial-section { background: linear-gradient(135deg, var(--charcoal) 0%, #2d2d30 100%); padding: 64px 0; }
+    .testimonial-card { background: rgba(255,255,255,.05); border:1px solid rgba(201,169,110,.25); border-radius:16px; padding:28px; position:relative; transition:all .25s; }
+    .testimonial-card:hover { background:rgba(255,255,255,.09); transform:translateY(-4px); }
+    .testimonial-quote { font-size:36px; color:var(--gold); line-height:1; margin-bottom:8px; opacity:.6; }
+    .testimonial-text { font-size:14px; line-height:1.8; color:#ccc; margin-bottom:20px; }
+    .testimonial-author { display:flex; align-items:center; gap:12px; }
+    .testimonial-avatar { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--gold-light)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; color:var(--charcoal); flex-shrink:0; }
+    .testimonial-name { font-weight:700; font-size:14px; color:white; }
+    .testimonial-meta { font-size:12px; color:#888; }
+    .testimonial-stars { color:var(--gold); font-size:13px; margin-bottom:2px; }
+    .verified-tag { background: rgba(46,125,50,.25); color:#81c784; font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px; display:inline-block; margin-top:6px; }
+    .feedback-tag-btn { background:var(--off-white); border:1.5px solid var(--border); border-radius:20px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer; transition:all .2s; color:var(--charcoal); }
+    .feedback-tag-btn:hover, .feedback-tag-btn.selected { background:#fff8f0; border-color:var(--gold); color:var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .product-info { padding-left: 0; }
+    }
+    @media (max-width: 767px) {
+      .mobile-buy-bar { display: flex; gap: 10px; }
+      .product-info .action-buttons { display: none; }
+      .product-section { padding: 24px 0 80px; }
+      .product-title { font-size: 20px; }
+      .price-main { font-size: 26px; }
+      .gallery-wrap { position: static; }
+      .details-section { margin-top: 28px; }
+      .nav-tabs .nav-link { padding: 10px 12px; font-size: 13px; }
+      .review-summary { gap: 16px; }
+      .avg-score { font-size: 40px; }
+      .pay-modal-box { border-radius: 12px; }
+      .pay-confirm-btn { width: calc(100% - 32px); margin: 0 16px 16px; }
+      .pay-methods-wrap { padding: 14px 16px 6px; }
+      .pay-order-summary { padding: 12px 16px; }
+      .qr-panel { padding: 0 16px 16px; }
+    }
+    @media (max-width: 575px) {
+      .thumb { width: 56px; height: 70px; }
+      .size-opt { padding: 7px 12px; font-size: 12px; }
+      .btn-cart, .btn-buy { padding: 12px 16px; font-size: 14px; }
+      .write-review-box { padding: 16px; }
+      .spec-key { width: 45%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <i class="fas fa-truck me-2"></i>🇮🇳 All Over India Delivery Available — Free on Orders ₹1,999+
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-main">
+  <div class="container">
+    <div class="row align-items-center g-2">
+      <div class="col-auto">
+        <a href="index.html" class="brand-logo">Ki<span>Ki</span></a>
+      </div>
+      <div class="col d-none d-md-block">
+        <div class="d-flex" style="border:2px solid var(--border);border-radius:8px;overflow:hidden;background:var(--off-white)">
+          <input type="text" placeholder="Search sarees…" style="border:none;background:transparent;padding:9px 14px;font-size:14px;flex:1;outline:none">
+          <button style="background:var(--charcoal);color:white;border:none;padding:9px 16px;cursor:pointer"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="col-auto d-flex align-items-center gap-2">
+        <button class="nav-icon-btn" onclick="toggleWishlistProduct()" title="Wishlist">
+          <i class="fas fa-heart" id="navWishIcon"></i>
+        </button>
+        <button class="nav-icon-btn" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <a href="index.html" class="btn btn-sm btn-outline-secondary ms-1 d-none d-sm-inline-flex"><i class="fas fa-arrow-left me-1"></i>Back</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <span class="sep">›</span>
+    <a href="index.html#products">Sarees</a>
+    <span class="sep">›</span>
+    <span id="breadProduct" style="color:var(--charcoal)">Product</span>
+  </div>
+</div>
+
+<!-- PRODUCT SECTION -->
+<section class="product-section">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+
+      <!-- LEFT: IMAGE GALLERY -->
+      <div class="col-lg-5 col-md-6">
+        <div class="gallery-wrap">
+          <div class="main-image-frame" id="mainFrame">
+            <img src="" alt="Saree" id="mainImage" onclick="toggleZoom(this)" />
+            <div class="image-badge" id="prodBadge"></div>
+            <button class="view360-btn" onclick="show360()">
+              <i class="fas fa-sync-alt"></i> 360° View
+            </button>
+            <div class="view360-wrap" id="view360">
+              <button class="view360-close" onclick="hide360()"><i class="fas fa-times"></i></button>
+              <div class="view360-circle">🥻</div>
+              <div class="view360-label">Rotate to view all angles</div>
+              <p style="color:#888;font-size:12px;margin-top:8px">Drag to rotate</p>
+            </div>
+          </div>
+          <div class="thumb-row" id="thumbRow"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PRODUCT INFO -->
+      <div class="col-lg-7 col-md-6">
+        <div class="product-info">
+          <div class="product-tag" id="prodTag"></div>
+          <h1 class="product-title" id="prodTitle"></h1>
+          <div class="rating-row">
+            <span class="stars-big" id="prodStars"></span>
+            <span class="rating-num" id="prodRating"></span>
+            <span class="review-link" onclick="scrollToReviews()"><span id="prodReviewCount"></span> Reviews</span>
+            <span class="sold-count" id="prodSold"></span>
+          </div>
+
+          <div class="price-block">
+            <div class="d-flex align-items-baseline gap-3 flex-wrap">
+              <span class="price-main" id="prodPrice"></span>
+              <span class="price-mrp" id="prodMrp"></span>
+              <span class="price-disc" id="prodDisc"></span>
+            </div>
+            <div class="offer-tag mt-2"><i class="fas fa-tag me-1"></i>Inclusive of all taxes. Free shipping on orders ₹1,999+</div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- COLOR OPTIONS -->
+          <div class="mb-4">
+            <div class="option-label">Colour: <span id="selectedColor" style="color:var(--charcoal);text-transform:capitalize;font-weight:700"></span></div>
+            <div class="color-options">
+              <div class="color-opt active" style="background:#c0392b" title="Red" onclick="selectColor('Red',this)"></div>
+              <div class="color-opt" style="background:#c9a96e" title="Gold" onclick="selectColor('Gold',this)"></div>
+              <div class="color-opt" style="background:#27ae60" title="Green" onclick="selectColor('Green',this)"></div>
+              <div class="color-opt" style="background:#8e44ad" title="Purple" onclick="selectColor('Purple',this)"></div>
+              <div class="color-opt" style="background:#2980b9" title="Blue" onclick="selectColor('Blue',this)"></div>
+              <div class="color-opt" style="background:#f39c12" title="Yellow" onclick="selectColor('Yellow',this)"></div>
+            </div>
+          </div>
+
+          <!-- SIZE -->
+          <div class="mb-4">
+            <div class="option-label">Blouse Piece</div>
+            <div class="size-options">
+              <div class="size-opt active" onclick="selectSize(this)">With Blouse</div>
+              <div class="size-opt" onclick="selectSize(this)">Without Blouse</div>
+              <div class="size-opt" onclick="selectSize(this)">Running Blouse</div>
+            </div>
+          </div>
+
+          <!-- QTY -->
+          <div class="mb-4">
+            <div class="option-label">Quantity</div>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qtyDisplay">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="d-flex gap-3 flex-wrap action-buttons">
+            <button class="btn-cart" onclick="addToCartProduct()">
+              <i class="fas fa-shopping-bag"></i> Add to Cart
+            </button>
+            <button class="btn-buy" onclick="openBuyNow()">
+              <i class="fas fa-bolt"></i> Buy Now
+            </button>
+            <button class="btn-wishlist" id="wishBtn" onclick="toggleWishlistProduct()">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+
+          <!-- DELIVERY INFO -->
+          <div class="delivery-card">
+            <div class="delivery-row">
+              <i class="fas fa-truck icon"></i>
+              <div class="info-text"><strong>Free Delivery All Over India</strong><br>Usually ships in 2–4 business days</div>
+            </div>
+            <div class="delivery-row">
+              <i class="fas fa-rotate-left icon"></i>
+              <div class="info-text"><strong>7-Day Easy Returns</strong><br>Hassle-free returns for any reason</div>
+            </div>
+            <div class="delivery-row">
+              <i class="fas fa-shield-alt icon"></i>
+              <div class="info-text"><strong>100% Authentic Guarantee</strong><br>Certified handwoven — straight from weavers</div>
+            </div>
+            <div class="delivery-row">
+              <i class="fas fa-headset icon"></i>
+              <div class="info-text"><strong>24/7 WhatsApp Support</strong><br>+91 98765 43210 — anytime, any day</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL TABS -->
+    <div class="details-section" id="reviewsSection">
+      <ul class="nav nav-tabs" id="detailTabs">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDetails">Product Details</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabReviews">Reviews &amp; Ratings</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCare">Care Guide</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- DETAILS TAB -->
+        <div class="tab-pane fade show active" id="tabDetails">
+          <div class="row g-4">
+            <div class="col-md-7">
+              <div class="spec-card">
+                <div class="spec-card-header">
+                  <i class="fas fa-layer-group" style="color:var(--gold)"></i>
+                  <h6>Fabric &amp; Weave Details</h6>
+                </div>
+                <div id="specTable"></div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="includes-card">
+                <div class="includes-card-header">
+                  <i class="fas fa-gift" style="color:#81c784"></i>
+                  <h6>What's Included</h6>
+                </div>
+                <ul class="includes-list" id="inclList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REVIEWS TAB -->
+        <div class="tab-pane fade" id="tabReviews">
+          <div class="review-summary">
+            <div>
+              <div class="avg-score" id="avgScore">4.8</div>
+              <div class="stars-big" id="avgStars">★★★★★</div>
+              <div class="avg-label mt-1" id="reviewTotal">342 verified reviews</div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <div class="rating-bar"><span>5</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span style="width:30px;color:#888;font-size:12px">78%</span></div>
+              <div class="rating-bar"><span>4</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span style="width:30px;color:#888;font-size:12px">14%</span></div>
+              <div class="rating-bar"><span>3</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span style="width:30px;color:#888;font-size:12px">5%</span></div>
+              <div class="rating-bar"><span>2</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span style="width:30px;color:#888;font-size:12px">2%</span></div>
+              <div class="rating-bar"><span>1</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span style="width:30px;color:#888;font-size:12px">1%</span></div>
+            </div>
+          </div>
+          <div id="reviewList"></div>
+          <button class="btn btn-outline-secondary mt-2" onclick="loadMoreReviews()" id="loadMoreBtn" style="font-size:14px">Load More Reviews</button>
+
+          <!-- WRITE A REVIEW -->
+          <div class="write-review-box">
+            <h6>Write a Review</h6>
+            <div class="option-label mb-2">Your Rating</div>
+            <div class="star-picker" id="starPicker">
+              <i class="far fa-star" onclick="setRating(1)"></i>
+              <i class="far fa-star" onclick="setRating(2)"></i>
+              <i class="far fa-star" onclick="setRating(3)"></i>
+              <i class="far fa-star" onclick="setRating(4)"></i>
+              <i class="far fa-star" onclick="setRating(5)"></i>
+            </div>
+            <input type="text" class="review-form-input mb-2" placeholder="Your name" id="reviewName" style="height:42px" />
+            <textarea class="review-form-input" rows="3" placeholder="Share your experience with this saree…" id="reviewText"></textarea>
+            <label class="photo-upload-btn" for="reviewPhotos">
+              <i class="fas fa-camera"></i> Attach Photos (optional)
+            </label>
+            <input type="file" id="reviewPhotos" accept="image/*" multiple style="display:none" onchange="previewPhotos(this)" />
+            <div class="photo-preview-row" id="photoPreviewRow"></div>
+            <button class="btn-submit-review" onclick="submitReview()">
+              <i class="fas fa-paper-plane me-2"></i>Submit Review
+            </button>
+          </div>
+        </div>
+
+        <!-- CARE TAB -->
+        <div class="tab-pane fade" id="tabCare">
+          <div class="row g-4" style="font-size:14px;line-height:1.8;color:#444">
+            <div class="col-md-6">
+              <h5 style="font-family:var(--font-display);margin-bottom:16px">🧺 Washing Instructions</h5>
+              <ul style="padding-left:20px;line-height:2.2">
+                <li>Dry clean recommended for best results</li>
+                <li>If hand-washing, use cold water only</li>
+                <li>Use mild, silk-safe detergent</li>
+                <li>Do not wring or twist the fabric</li>
+                <li>Avoid soaking for extended periods</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h5 style="font-family:var(--font-display);margin-bottom:16px">👗 Storage &amp; Care</h5>
+              <ul style="padding-left:20px;line-height:2.2">
+                <li>Store folded in a muslin cloth, not plastic</li>
+                <li>Keep in a cool, dry, ventilated place</li>
+                <li>Iron on lowest setting — use cloth between iron and saree</li>
+                <li>Air out every 3–6 months to prevent mildew</li>
+                <li>Keep away from direct sunlight to preserve colour</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>You May Also Like</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="row g-3" id="relatedGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contactSection">
+  <div class="container">
+    <div class="section-head mb-4">
+      <h2 style="font-family:var(--font-display);font-size:clamp(22px,3.5vw,30px)">Get in Touch</h2>
+      <div class="gold-line"></div>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:10px">We're here Monday–Saturday, 9 AM – 7 PM IST. Reach us anytime on WhatsApp.</p>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5">
+        <div class="contact-info-card">
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:3px">Store Address</div>
+              <div style="font-size:13px;color:var(--text-muted);line-height:1.6">42, Silk Market Road, T. Nagar<br>Chennai – 600017, Tamil Nadu</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:3px">Phone / WhatsApp</div>
+              <div style="font-size:13px;color:var(--text-muted)"><a href="tel:+919876543210" style="color:var(--gold);text-decoration:none">+91 98765 43210</a></div>
+              <div style="font-size:12px;color:#aaa;margin-top:2px">Available 9 AM – 7 PM IST</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:3px">Email</div>
+              <div style="font-size:13px;color:var(--text-muted)"><a href="mailto:hello@kiki.in" style="color:var(--gold);text-decoration:none">hello@kiki.in</a></div>
+              <div style="font-size:12px;color:#aaa;margin-top:2px">We reply within 4 hours</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:3px">Business Hours</div>
+              <div style="font-size:13px;color:var(--text-muted)">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: Closed</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#25d366,#128c7e)"><i class="fab fa-whatsapp" style="color:white"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:3px">WhatsApp Support</div>
+              <a href="https://wa.me/919876543210?text=Hi%20KiKi!%20I%20need%20help%20with%20my%20order." target="_blank" style="display:inline-block;background:#25d366;color:white;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:4px"><i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.0193826295316!2d80.22968!3d13.03921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267d6a5d3f7c1%3A0xabcdef1234567890!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="KiKi Store Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section" id="feedbackSection">
+  <div class="container">
+    <div class="section-head mb-4 text-center">
+      <h2 style="font-family:var(--font-display);font-size:clamp(22px,3.5vw,30px)">How Was Your Experience?</h2>
+      <div class="gold-line mx-auto"></div>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:10px">Your feedback helps us serve you better. Takes just 30 seconds!</p>
+    </div>
+    <div class="feedback-card" id="feedbackCard">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:15px;font-weight:600;color:var(--charcoal);margin-bottom:16px">How would you rate your overall experience?</div>
+        <div class="emoji-options">
+          <button class="emoji-btn" onclick="selectEmoji(this,'😡','Terrible')"><span class="emoji-icon">😡</span><span>Terrible</span></button>
+          <button class="emoji-btn" onclick="selectEmoji(this,'😕','Bad')"><span class="emoji-icon">😕</span><span>Bad</span></button>
+          <button class="emoji-btn" onclick="selectEmoji(this,'😐','Okay')"><span class="emoji-icon">😐</span><span>Okay</span></button>
+          <button class="emoji-btn" onclick="selectEmoji(this,'😊','Good')"><span class="emoji-icon">😊</span><span>Good</span></button>
+          <button class="emoji-btn" onclick="selectEmoji(this,'🤩','Excellent')"><span class="emoji-icon">🤩</span><span>Excellent!</span></button>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;justify-content:center" id="feedbackTags">
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Fast Delivery</button>
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Great Quality</button>
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Beautiful Packaging</button>
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Helpful Support</button>
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Easy to Order</button>
+        <button class="feedback-tag-btn" onclick="toggleFeedbackTag(this)">Authentic Product</button>
+      </div>
+      <textarea class="feedback-textarea" id="feedbackText" placeholder="Tell us more — what did you love, or how can we improve?"></textarea>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <input type="text" class="review-form-input" placeholder="Your name (optional)" id="feedbackName" style="height:44px;flex:1;min-width:180px;border:2px solid var(--border)">
+        <button class="btn-feedback-submit" onclick="submitFeedback()">
+          <i class="fas fa-paper-plane"></i> Send Feedback
+        </button>
+      </div>
+    </div>
+    <div id="feedbackSuccess" style="display:none;text-align:center;padding:40px 20px">
+      <div style="font-size:56px;margin-bottom:12px">🎉</div>
+      <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--charcoal);margin-bottom:8px">Thank You!</div>
+      <div style="color:var(--text-muted);font-size:14px">Your feedback means the world to us. We'll use it to keep improving for you.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="section-head mb-4 text-center">
+      <h2 style="font-family:var(--font-display);font-size:clamp(22px,3.5vw,30px);color:white">What Our Customers Say</h2>
+      <div class="gold-line mx-auto"></div>
+      <p style="color:#888;font-size:14px;margin-top:10px">Loved by 10,000+ happy customers across India</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">I ordered the Kanchipuram silk for my daughter's wedding and it was absolutely breathtaking. The zari work was even more gorgeous in person. KiKi delivered in just 2 days!</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">S</div>
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-name">Savitha Rajan</div>
+              <div class="testimonial-meta">Chennai, Tamil Nadu</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">The packaging was so premium I thought it was a gift from abroad! The saree quality is top-notch and the customer support on WhatsApp was extremely helpful. 10/10 experience.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">P</div>
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-name">Priya Menon</div>
+              <div class="testimonial-meta">Kochi, Kerala</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">Ordered the Banarasi for my mother and she was in tears of joy. The quality is 100% authentic, not the machine-made versions you find elsewhere. Will definitely order again!</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-name">Ananya Sharma</div>
+              <div class="testimonial-meta">Mumbai, Maharashtra</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">I was skeptical about ordering sarees online but KiKi changed my mind completely. The colour was exactly as shown, fabric feels luxurious and arrived 2 days before expected!</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">D</div>
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-name">Deepika Nair</div>
+              <div class="testimonial-meta">Bengaluru, Karnataka</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">This is my 4th purchase from KiKi and every time the experience gets better. The return policy is hassle-free too. My go-to store for all festive sarees now!</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">L</div>
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-name">Lakshmi Iyer</div>
+              <div class="testimonial-meta">Hyderabad, Telangana</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-text">Got the Chanderi cotton for my office wear — absolutely love it! Light, elegant and perfect for daily use. The weave quality is clearly handwoven. Excellent value for money.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-stars">★★★★☆</div>
+              <div class="testimonial-name">Revathi Krishnan</div>
+              <div class="testimonial-meta">Coimbatore, Tamil Nadu</div>
+              <div class="verified-tag"><i class="fas fa-check-circle me-1"></i>Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center">
+      <div style="text-align:center;color:#ccc">
+        <div style="font-size:32px;font-weight:700;color:var(--gold);font-family:var(--font-display)">10,000+</div>
+        <div style="font-size:13px;margin-top:4px">Happy Customers</div>
+      </div>
+      <div style="width:1px;background:rgba(255,255,255,.1)"></div>
+      <div style="text-align:center;color:#ccc">
+        <div style="font-size:32px;font-weight:700;color:var(--gold);font-family:var(--font-display)">4.8★</div>
+        <div style="font-size:13px;margin-top:4px">Average Rating</div>
+      </div>
+      <div style="width:1px;background:rgba(255,255,255,.1)"></div>
+      <div style="text-align:center;color:#ccc">
+        <div style="font-size:32px;font-weight:700;color:var(--gold);font-family:var(--font-display)">18+</div>
+        <div style="font-size:13px;margin-top:4px">Years of Trust</div>
+      </div>
+      <div style="width:1px;background:rgba(255,255,255,.1)"></div>
+      <div style="text-align:center;color:#ccc">
+        <div style="font-size:32px;font-weight:700;color:var(--gold);font-family:var(--font-display)">500+</div>
+        <div style="font-size:13px;margin-top:4px">Saree Varieties</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="brand-logo mb-2" style="font-size:22px;color:white">Ki<span style="color:var(--gold)">Ki</span></div>
+        <p style="font-size:13px">Authentic handwoven sarees delivered across India. Est. 2005.</p>
+      </div>
+      <div class="col-md-4">
+        <p style="font-size:13px;color:#aaa"><i class="fas fa-map-marker-alt me-2" style="color:var(--gold)"></i>42, Silk Market Road, T. Nagar, Chennai – 600017</p>
+        <p style="font-size:13px;color:#aaa"><i class="fas fa-phone me-2" style="color:var(--gold)"></i>+91 98765 43210</p>
+        <p style="font-size:13px;color:#aaa"><i class="fas fa-envelope me-2" style="color:var(--gold)"></i>hello@kiki.in</p>
+      </div>
+      <div class="col-md-4">
+        <p style="font-size:13px;color:#aaa">Accepted Payments:</p>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <span style="background:#2d2d30;color:#ccc;font-size:12px;padding:4px 12px;border-radius:6px">GPay</span>
+          <span style="background:#2d2d30;color:#ccc;font-size:12px;padding:4px 12px;border-radius:6px">PhonePe</span>
+          <span style="background:#2d2d30;color:#ccc;font-size:12px;padding:4px 12px;border-radius:6px">COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2025 KiKi. All rights reserved.</span>
+      <span>Made with ❤️ in Tamil Nadu</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BUY BAR -->
+<div class="mobile-buy-bar">
+  <button class="btn-cart" style="flex:1" onclick="addToCartProduct()"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+  <button class="btn-buy" style="flex:1" onclick="openBuyNow()"><i class="fas fa-bolt"></i> Buy Now</button>
+</div>
+
+<!-- BUY NOW PAYMENT MODAL -->
+<div class="pay-modal" id="payModal" onclick="if(event.target===this)closePayModal()">
+  <div class="pay-modal-box">
+    <!-- Header -->
+    <div class="pay-modal-header">
+      <h5><i class="fas fa-lock me-2" style="font-size:16px"></i>Secure Checkout</h5>
+      <button class="pay-modal-close" onclick="closePayModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="pay-order-summary" id="payOrderSummary">
+      <img id="payOrderImg" src="" alt="" class="pay-order-img">
+      <div>
+        <div class="pay-order-name" id="payOrderName"></div>
+        <div class="pay-order-price" id="payOrderPrice"></div>
+        <div style="font-size:12px;color:var(--green);margin-top:2px"><i class="fas fa-shield-alt me-1"></i>100% Secure &amp; Encrypted</div>
+      </div>
+    </div>
+
+    <!-- Payment Method Selection -->
+    <div class="pay-methods-wrap">
+      <div class="pay-methods-title">Choose Payment Method</div>
+
+      <!-- GPay -->
+      <div class="pay-option-card" id="opt-gpay" onclick="selectPayMethod('gpay')">
+        <div class="pay-option-icon gpay">
+          <svg width="28" height="28" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            <path fill="none" d="M0 0h48v48H0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="pay-option-label">Google Pay</div>
+          <div class="pay-option-sub">Scan QR with GPay app</div>
+        </div>
+        <input type="radio" name="payMethod" class="pay-radio" value="gpay">
+      </div>
+
+      <!-- PhonePe -->
+      <div class="pay-option-card" id="opt-phonepe" onclick="selectPayMethod('phonepe')">
+        <div class="pay-option-icon phonepe">
+          <svg width="28" height="28" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="24" fill="#5f259f"/>
+            <path fill="#ffffff" d="M33 15h-7l-9 18h5l2-4h7l1 4h5L33 15zm-7 10l3-6 1.5 6H26z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="pay-option-label">PhonePe</div>
+          <div class="pay-option-sub">Scan QR with PhonePe app</div>
+        </div>
+        <input type="radio" name="payMethod" class="pay-radio" value="phonepe">
+      </div>
+    </div>
+
+    <!-- QR Panel for GPay -->
+    <div class="qr-panel" id="qr-gpay">
+      <div class="qr-box">
+        <div class="qr-svg-wrap">
+          <!-- Dummy QR code SVG for Google Pay -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+            <rect width="200" height="200" fill="white"/>
+            <!-- Corner squares -->
+            <rect x="10" y="10" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="18" y="18" width="34" height="34" fill="#000"/>
+            <rect x="140" y="10" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="148" y="18" width="34" height="34" fill="#000"/>
+            <rect x="10" y="140" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="18" y="148" width="34" height="34" fill="#000"/>
+            <!-- Data pattern GPay style -->
+            <rect x="70" y="10" width="8" height="8" fill="#000"/><rect x="86" y="10" width="8" height="8" fill="#000"/><rect x="102" y="10" width="8" height="8" fill="#000"/><rect x="118" y="10" width="8" height="8" fill="#000"/>
+            <rect x="70" y="26" width="8" height="8" fill="#000"/><rect x="94" y="26" width="8" height="8" fill="#000"/><rect x="110" y="26" width="8" height="8" fill="#000"/>
+            <rect x="78" y="42" width="8" height="8" fill="#000"/><rect x="102" y="42" width="8" height="8" fill="#000"/><rect x="118" y="42" width="8" height="8" fill="#000"/>
+            <rect x="70" y="58" width="8" height="8" fill="#000"/><rect x="86" y="58" width="8" height="8" fill="#000"/><rect x="110" y="58" width="8" height="8" fill="#000"/>
+            <rect x="10" y="70" width="8" height="8" fill="#000"/><rect x="26" y="70" width="8" height="8" fill="#000"/><rect x="42" y="70" width="8" height="8" fill="#000"/><rect x="70" y="70" width="8" height="8" fill="#000"/><rect x="86" y="70" width="8" height="8" fill="#000"/><rect x="110" y="70" width="8" height="8" fill="#000"/><rect x="140" y="70" width="8" height="8" fill="#000"/><rect x="164" y="70" width="8" height="8" fill="#000"/>
+            <rect x="10" y="86" width="8" height="8" fill="#000"/><rect x="42" y="86" width="8" height="8" fill="#000"/><rect x="78" y="86" width="8" height="8" fill="#000"/><rect x="102" y="86" width="8" height="8" fill="#000"/><rect x="126" y="86" width="8" height="8" fill="#000"/><rect x="148" y="86" width="8" height="8" fill="#000"/><rect x="172" y="86" width="8" height="8" fill="#000"/>
+            <rect x="26" y="102" width="8" height="8" fill="#000"/><rect x="58" y="102" width="8" height="8" fill="#000"/><rect x="70" y="102" width="8" height="8" fill="#000"/><rect x="94" y="102" width="8" height="8" fill="#000"/><rect x="118" y="102" width="8" height="8" fill="#000"/><rect x="140" y="102" width="8" height="8" fill="#000"/><rect x="164" y="102" width="8" height="8" fill="#000"/>
+            <rect x="10" y="118" width="8" height="8" fill="#000"/><rect x="34" y="118" width="8" height="8" fill="#000"/><rect x="58" y="118" width="8" height="8" fill="#000"/><rect x="86" y="118" width="8" height="8" fill="#000"/><rect x="110" y="118" width="8" height="8" fill="#000"/><rect x="148" y="118" width="8" height="8" fill="#000"/>
+            <rect x="70" y="140" width="8" height="8" fill="#000"/><rect x="86" y="140" width="8" height="8" fill="#000"/><rect x="110" y="140" width="8" height="8" fill="#000"/><rect x="148" y="140" width="8" height="8" fill="#000"/><rect x="172" y="140" width="8" height="8" fill="#000"/>
+            <rect x="70" y="156" width="8" height="8" fill="#000"/><rect x="94" y="156" width="8" height="8" fill="#000"/><rect x="126" y="156" width="8" height="8" fill="#000"/><rect x="164" y="156" width="8" height="8" fill="#000"/>
+            <rect x="78" y="172" width="8" height="8" fill="#000"/><rect x="102" y="172" width="8" height="8" fill="#000"/><rect x="118" y="172" width="8" height="8" fill="#000"/><rect x="148" y="172" width="8" height="8" fill="#000"/><rect x="172" y="172" width="8" height="8" fill="#000"/>
+            <!-- GPay logo center -->
+            <rect x="85" y="85" width="30" height="30" rx="6" fill="#4285F4"/>
+            <text x="100" y="106" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">G</text>
+          </svg>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:var(--charcoal)">Scan with Google Pay</div>
+        <div class="qr-upi-id">UPI ID: <span>kiki.sarees@okaxis</span></div>
+        <ul class="qr-steps mt-3">
+          <li><span class="step-num">1</span>Open Google Pay app on your phone</li>
+          <li><span class="step-num">2</span>Tap "Scan QR" and point at the code above</li>
+          <li><span class="step-num">3</span>Confirm the amount and pay</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QR Panel for PhonePe -->
+    <div class="qr-panel" id="qr-phonepe">
+      <div class="qr-box">
+        <div class="qr-svg-wrap">
+          <!-- Dummy QR code SVG for PhonePe -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+            <rect width="200" height="200" fill="white"/>
+            <rect x="10" y="10" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="18" y="18" width="34" height="34" fill="#5f259f"/>
+            <rect x="140" y="10" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="148" y="18" width="34" height="34" fill="#5f259f"/>
+            <rect x="10" y="140" width="50" height="50" fill="none" stroke="#000" stroke-width="6"/>
+            <rect x="18" y="148" width="34" height="34" fill="#5f259f"/>
+            <rect x="70" y="10" width="8" height="8" fill="#5f259f"/><rect x="86" y="10" width="8" height="8" fill="#000"/><rect x="110" y="10" width="8" height="8" fill="#5f259f"/><rect x="126" y="10" width="8" height="8" fill="#000"/>
+            <rect x="78" y="26" width="8" height="8" fill="#5f259f"/><rect x="102" y="26" width="8" height="8" fill="#000"/><rect x="118" y="26" width="8" height="8" fill="#5f259f"/>
+            <rect x="70" y="42" width="8" height="8" fill="#000"/><rect x="86" y="42" width="8" height="8" fill="#5f259f"/><rect x="110" y="42" width="8" height="8" fill="#000"/><rect x="126" y="42" width="8" height="8" fill="#5f259f"/>
+            <rect x="74" y="58" width="8" height="8" fill="#5f259f"/><rect x="98" y="58" width="8" height="8" fill="#000"/><rect x="114" y="58" width="8" height="8" fill="#5f259f"/>
+            <rect x="10" y="70" width="8" height="8" fill="#5f259f"/><rect x="34" y="70" width="8" height="8" fill="#000"/><rect x="58" y="70" width="8" height="8" fill="#5f259f"/><rect x="82" y="70" width="8" height="8" fill="#000"/><rect x="106" y="70" width="8" height="8" fill="#5f259f"/><rect x="138" y="70" width="8" height="8" fill="#000"/><rect x="162" y="70" width="8" height="8" fill="#5f259f"/>
+            <rect x="18" y="86" width="8" height="8" fill="#000"/><rect x="50" y="86" width="8" height="8" fill="#5f259f"/><rect x="74" y="86" width="8" height="8" fill="#000"/><rect x="106" y="86" width="8" height="8" fill="#5f259f"/><rect x="130" y="86" width="8" height="8" fill="#000"/><rect x="154" y="86" width="8" height="8" fill="#5f259f"/><rect x="178" y="86" width="8" height="8" fill="#000"/>
+            <rect x="22" y="102" width="8" height="8" fill="#5f259f"/><rect x="54" y="102" width="8" height="8" fill="#000"/><rect x="78" y="102" width="8" height="8" fill="#5f259f"/><rect x="102" y="102" width="8" height="8" fill="#000"/><rect x="122" y="102" width="8" height="8" fill="#5f259f"/><rect x="146" y="102" width="8" height="8" fill="#000"/><rect x="170" y="102" width="8" height="8" fill="#5f259f"/>
+            <rect x="14" y="118" width="8" height="8" fill="#000"/><rect x="38" y="118" width="8" height="8" fill="#5f259f"/><rect x="62" y="118" width="8" height="8" fill="#000"/><rect x="90" y="118" width="8" height="8" fill="#5f259f"/><rect x="114" y="118" width="8" height="8" fill="#000"/><rect x="152" y="118" width="8" height="8" fill="#5f259f"/>
+            <rect x="70" y="140" width="8" height="8" fill="#000"/><rect x="90" y="140" width="8" height="8" fill="#5f259f"/><rect x="114" y="140" width="8" height="8" fill="#000"/><rect x="150" y="140" width="8" height="8" fill="#5f259f"/><rect x="174" y="140" width="8" height="8" fill="#000"/>
+            <rect x="74" y="156" width="8" height="8" fill="#5f259f"/><rect x="98" y="156" width="8" height="8" fill="#000"/><rect x="130" y="156" width="8" height="8" fill="#5f259f"/><rect x="166" y="156" width="8" height="8" fill="#000"/>
+            <rect x="82" y="172" width="8" height="8" fill="#000"/><rect x="106" y="172" width="8" height="8" fill="#5f259f"/><rect x="122" y="172" width="8" height="8" fill="#000"/><rect x="150" y="172" width="8" height="8" fill="#5f259f"/><rect x="174" y="172" width="8" height="8" fill="#000"/>
+            <!-- PhonePe logo center -->
+            <rect x="85" y="85" width="30" height="30" rx="6" fill="#5f259f"/>
+            <text x="100" y="106" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">Pe</text>
+          </svg>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:var(--charcoal)">Scan with PhonePe</div>
+        <div class="qr-upi-id">UPI ID: <span>kiki.sarees@ybl</span></div>
+        <ul class="qr-steps mt-3">
+          <li><span class="step-num">1</span>Open PhonePe app on your phone</li>
+          <li><span class="step-num">2</span>Tap "Scan &amp; Pay" and scan the QR above</li>
+          <li><span class="step-num">3</span>Confirm the amount and complete payment</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Confirm Button -->
+    <button class="pay-confirm-btn" id="payConfirmBtn" onclick="confirmPayment()" style="display:none">
+      <i class="fas fa-check-circle me-2"></i>I've Completed the Payment
+    </button>
+    <div class="pay-secure-note"><i class="fas fa-lock me-1"></i>Payments are 256-bit SSL encrypted &amp; secure</div>
+  </div>
+</div>
+
+<!-- ORDER TRACKING PAGE -->
+<div id="trackingPage">
+  <div class="tracking-hero">
+    <div class="tracking-check">✓</div>
+    <div class="tracking-order-id" id="trackOrderId">#KK-20240629-0001</div>
+    <h1 class="tracking-title">Order Placed Successfully! 🎉</h1>
+    <p class="tracking-subtitle">Thank you for shopping with KiKi. We're preparing your saree with love.</p>
+  </div>
+
+  <div class="tracking-body">
+
+    <!-- Stepper Card -->
+    <div class="tracking-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:8px">
+        <h5 style="font-family:var(--font-display);font-size:18px;margin:0">Order Status</h5>
+        <span style="font-size:12px;color:var(--text-muted)">Estimated: <strong style="color:var(--charcoal)" id="trackETA">2 Jul 2026</strong></span>
+      </div>
+      <div class="stepper">
+        <div class="step-item done">
+          <div class="step-line"></div>
+          <div class="step-dot">✓</div>
+          <div class="step-info">
+            <div class="step-label">Order Placed</div>
+            <div class="step-desc">We've received your order and payment confirmation.</div>
+            <div class="step-time" id="stepTime1"></div>
+          </div>
+        </div>
+        <div class="step-item active" id="stepPacked">
+          <div class="step-line"></div>
+          <div class="step-dot">📦</div>
+          <div class="step-info">
+            <div class="step-label">Order Being Packed</div>
+            <div class="step-desc">Your saree is being carefully folded &amp; packed by our team.</div>
+            <div class="step-time">In progress — usually within 12 hours</div>
+          </div>
+        </div>
+        <div class="step-item pending">
+          <div class="step-line"></div>
+          <div class="step-dot">🚚</div>
+          <div class="step-info">
+            <div class="step-label">Order Shipped</div>
+            <div class="step-desc">Handed to our courier partner. Tracking ID will be sent on WhatsApp.</div>
+            <div class="step-time">Expected within 24 hrs</div>
+          </div>
+        </div>
+        <div class="step-item pending">
+          <div class="step-line"></div>
+          <div class="step-dot">🏙️</div>
+          <div class="step-info">
+            <div class="step-label">Out for Delivery</div>
+            <div class="step-desc">Your order is at the local delivery hub, heading to your address.</div>
+            <div class="step-time">Expected: Day 3</div>
+          </div>
+        </div>
+        <div class="step-item pending">
+          <div class="step-dot">🎁</div>
+          <div class="step-info">
+            <div class="step-label">Delivered!</div>
+            <div class="step-desc">Your KiKi package will arrive within <strong>2 days</strong> from shipping.</div>
+            <div class="step-time" id="trackETAStep">Expected: <span id="etaSpan"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary Card -->
+    <div class="tracking-card">
+      <h6 style="font-family:var(--font-display);font-size:16px;margin-bottom:16px">Order Summary</h6>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <img id="trackImg" src="" alt="Product" style="width:64px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--border)">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:15px" id="trackProductName">Pure Kanchipuram Gold Silk</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:3px" id="trackOptions">Colour: Red &nbsp;|&nbsp; With Blouse &nbsp;|&nbsp; Qty: 1</div>
+          <div style="font-size:18px;font-weight:700;color:var(--charcoal);margin-top:6px" id="trackPrice">₹8,500</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px;display:flex;flex-wrap:wrap;gap:16px">
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Payment</div>
+          <div style="font-size:13px;font-weight:600;margin-top:4px" id="trackPayment">UPI / GPay</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Shipping</div>
+          <div style="font-size:13px;font-weight:600;margin-top:4px">Free Delivery 🇮🇳</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Support</div>
+          <div style="font-size:13px;font-weight:600;margin-top:4px"><a href="https://wa.me/919876543210" style="color:var(--gold);text-decoration:none"><i class="fab fa-whatsapp me-1"></i>WhatsApp Us</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Address Card -->
+    <div class="tracking-card">
+      <h6 style="font-family:var(--font-display);font-size:16px;margin-bottom:14px"><i class="fas fa-map-marker-alt me-2" style="color:var(--gold)"></i>Delivery Address</h6>
+      <p style="font-size:14px;color:#555;line-height:1.7;margin:0">Your registered shipping address.<br><span style="color:var(--text-muted);font-size:13px">Update address within 1 hour by contacting support.</span></p>
+    </div>
+
+    <div style="text-align:center;margin-top:8px">
+      <button onclick="closeTrackingPage()" style="background:var(--charcoal);color:white;border:none;border-radius:10px;padding:13px 32px;font-size:15px;font-weight:600;cursor:pointer;margin-right:10px">
+        <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+      </button>
+      <button onclick="window.scrollTo({top:document.getElementById('feedbackSection').getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});closeTrackingPage();" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--charcoal);border:none;border-radius:10px;padding:13px 32px;font-size:15px;font-weight:600;cursor:pointer;">
+        <i class="fas fa-star me-2"></i>Leave Feedback
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const SAREES = [
+  { id:1,  name:'Pure Kanchipuram Gold Silk',  type:'kanchipuram', price:8500,  mrp:12000, imgs:['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80','https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80','https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80'],  rating:4.8, reviews:342, tag:'Bestseller', sold:1240,
+    specs:[['Fabric','Pure Mulberry Silk'],['Weave','Korvai'],['Zari','Real Gold Zari (22ct)'],['Length','6.3 metres'],['Width','47 inches'],['Weight','~900g'],['Origin','Kanchipuram, Tamil Nadu'],['Blouse Piece','Included (0.8m)']],
+    includes:['1 Saree (6.3m)','Unstitched Blouse Piece (0.8m)','KiKi Certificate of Authenticity','Eco-friendly packaging box','Care instruction card']
+  },
+  { id:2,  name:'Royal Banarasi Zari',          type:'banarasi',    price:7200,  mrp:10500, imgs:['https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&q=80','https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80','https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=600&q=80','https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=600&q=80'],  rating:4.7, reviews:218, tag:'Top Rated', sold:870,
+    specs:[['Fabric','Banarasi Silk'],['Weave','Brocade'],['Zari','Silver Zari'],['Length','6.5 metres'],['Width','45 inches'],['Weight','~780g'],['Origin','Varanasi, Uttar Pradesh'],['Blouse Piece','Included (0.8m)']],
+    includes:['1 Saree (6.5m)','Unstitched Blouse Piece','Certificate of Authenticity','Gift box with ribbon']
+  },
+  { id:3,  name:'Handwoven Cotton Kuppadam',    type:'cotton',      price:1850,  mrp:2800,  imgs:['https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=600&q=80','https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80','https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80'],  rating:4.5, reviews:189, tag:'New', sold:430,
+    specs:[['Fabric','Handloom Cotton'],['Weave','Kuppadam'],['Zari','Silver Zari Border'],['Length','6.2 metres'],['Weight','~350g'],['Origin','Andhra Pradesh']],
+    includes:['1 Saree (6.2m)','Running Blouse Material','Care card']
+  },
+  { id:4,  name:'Bridal Designer Red Silk',     type:'designer',    price:15000, mrp:22000, imgs:['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80','https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&q=80','https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=600&q=80'], rating:4.9, reviews:97,  tag:'Premium', sold:312,
+    specs:[['Fabric','Pure Silk'],['Design','Hand-embroidered'],['Embellishments','Swarovski stones, resham'],['Length','6.5m'],['Weight','~1.1kg'],['Origin','Chennai, Tamil Nadu']],
+    includes:['1 Saree (6.5m)','Readymade Blouse','Matching dupatta','Luxury gift box with gold foil']
+  },
+  { id:7,  name:'South Silk Temple Border',     type:'silk',        price:5500,  mrp:8000,  imgs:['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80','https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=600&q=80'], rating:4.7, reviews:311, tag:'Bestseller', sold:980,
+    specs:[['Fabric','Pure Silk'],['Weave','Temple Border'],['Length','6.3m'],['Origin','Tamil Nadu']],
+    includes:['1 Saree','Blouse Piece']
+  },
+  { id:10, name:'Uppada Pure Silk',             type:'kanchipuram', price:11000, mrp:16000, imgs:['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80','https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80'], rating:4.8, reviews:267, tag:'Premium', sold:760,
+    specs:[['Fabric','Uppada Silk'],['Weave','Jamdani'],['Length','6.3m'],['Origin','Andhra Pradesh']],
+    includes:['1 Saree','Blouse Piece','Certificate']
+  },
+];
+
+const REVIEWS = [
+  { name:'Priya Sharma', city:'Mumbai', rating:5, date:'12 Jun 2025', text:'Absolutely breathtaking! The gold zari is authentic and shines beautifully. Received within 3 days. Will definitely order again for my daughter\'s wedding!', init:'P', helpful:47, photos:['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=120&q=70','https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=120&q=70'] },
+  { name:'Ananya K', city:'Chennai', rating:5, date:'28 May 2025', text:'Quality is unmatched — exactly like the photos. Packaging was gorgeous, felt like a luxury gift. The silk is so smooth and drapes perfectly.', init:'A', helpful:38, photos:['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&q=70'] },
+  { name:'Meera Patel', city:'Ahmedabad', rating:4, date:'15 May 2025', text:'Beautiful saree but the colour was slightly different from what was shown. Still very lovely. Delivery was fast and customer support was helpful.', init:'M', helpful:22, photos:[] },
+  { name:'Sunitha Rao', city:'Hyderabad', rating:5, date:'2 May 2025',  text:'My go-to saree store now. This is my 4th purchase and every single saree has been authentic and beautiful. Trust them completely!', init:'S', helpful:61, photos:['https://images.unsplash.com/photo-1614851099511-773084f6911d?w=120&q=70','https://images.unsplash.com/photo-1617711773026-6b4fd0df2db4?w=120&q=70'] },
+  { name:'Lakshmi Devi', city:'Coimbatore', rating:5, date:'18 Apr 2025', text:'Got this for my son\'s wedding. So many compliments! The zari work is intricate and the fabric has a lovely weight. Worth every rupee.', init:'L', helpful:29, photos:[] },
+  { name:'Deepa Nair', city:'Kochi', rating:4, date:'5 Apr 2025', text:'Good saree. Delivery to Kerala was quick (2 days!). Could be slightly heavier but the weave quality is excellent.', init:'D', helpful:14, photos:['https://images.unsplash.com/photo-1583391733981-8498408ee4b6?w=120&q=70'] },
+];
+
+let currentProduct = null;
+let qty = 1;
+let isWishlisted = false;
+let cart = JSON.parse(localStorage.getItem('kiki_cart') || '[]');
+let reviewsShown = 3;
+let selectedRating = 0;
+let reviewPhotoFiles = [];
+
+// ─── INIT ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id') || '1');
+  currentProduct = SAREES.find(s => s.id === id) || SAREES[0];
+  loadProduct(currentProduct);
+  renderReviews();
+  renderRelated();
+  updateCartCount();
+  selectColor('Red', document.querySelector('.color-opt'));
+});
+
+function loadProduct(p) {
+  document.title = p.name + ' – KiKi';
+  document.getElementById('breadProduct').textContent = p.name;
+  document.getElementById('prodTag').textContent = p.type.charAt(0).toUpperCase()+p.type.slice(1)+' Saree';
+  document.getElementById('prodTitle').textContent = p.name;
+  document.getElementById('prodBadge').textContent = p.tag || '';
+  document.getElementById('prodStars').textContent = '★'.repeat(Math.floor(p.rating))+'☆'.repeat(5-Math.floor(p.rating));
+  document.getElementById('prodRating').textContent = p.rating;
+  document.getElementById('prodReviewCount').textContent = p.reviews;
+  document.getElementById('prodSold').textContent = '| '+p.sold.toLocaleString('en-IN')+' sold';
+  const disc = Math.round((1 - p.price/p.mrp)*100);
+  document.getElementById('prodPrice').textContent = '₹'+p.price.toLocaleString('en-IN');
+  document.getElementById('prodMrp').textContent = '₹'+p.mrp.toLocaleString('en-IN');
+  document.getElementById('prodDisc').textContent = disc+'% off';
+  document.getElementById('avgScore').textContent = p.rating;
+  document.getElementById('reviewTotal').textContent = p.reviews+' verified reviews';
+  document.getElementById('mainImage').src = p.imgs[0];
+  document.getElementById('thumbRow').innerHTML = p.imgs.map((img,i) => `
+    <img src="${img}" class="thumb ${i===0?'active':''}" alt="View ${i+1}" onclick="switchImage('${img}',this)" loading="lazy">`).join('');
+
+  // Specs — new card format
+  document.getElementById('specTable').innerHTML = (p.specs||[]).map(([k,v]) => `
+    <div class="spec-row">
+      <div class="spec-key">${k}</div>
+      <div class="spec-val">${v}</div>
+    </div>`).join('');
+
+  // Includes — new list format
+  document.getElementById('inclList').innerHTML = (p.includes||[]).map(i => `
+    <li><i class="fas fa-check-circle inc-icon"></i>${i}</li>`).join('');
+}
+
+function switchImage(src, el) {
+  document.getElementById('mainImage').src = src;
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleZoom(img) { img.classList.toggle('zoomed'); }
+function show360() { document.getElementById('view360').classList.add('active'); }
+function hide360() { document.getElementById('view360').classList.remove('active'); }
+function selectColor(name, el) {
+  document.querySelectorAll('.color-opt').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('selectedColor').textContent = name;
+}
+function selectSize(el) {
+  document.querySelectorAll('.size-opt').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qtyDisplay').textContent = qty;
+}
+
+function addToCartProduct() {
+  if (!cart.find(c => c.id === currentProduct.id)) {
+    cart.push({...currentProduct, img: currentProduct.imgs[0], qty});
+    localStorage.setItem('kiki_cart', JSON.stringify(cart));
+    updateCartCount();
+    showToast('<i class="fas fa-check-circle me-2"></i>Added to cart successfully!', '#2e7d32');
+  } else {
+    showToast('Already in your cart!', '#1565c0');
+  }
+}
+
+function updateCartCount() {
+  document.getElementById('cartCount').textContent = cart.length;
+}
+
+function toggleWishlistProduct() {
+  isWishlisted = !isWishlisted;
+  const btn = document.getElementById('wishBtn');
+  const navIcon = document.getElementById('navWishIcon');
+  btn.innerHTML = `<i class="${isWishlisted?'fas':'far'} fa-heart"></i>`;
+  btn.classList.toggle('active', isWishlisted);
+  navIcon.style.color = isWishlisted ? '#e53935' : '';
+  showToast(isWishlisted ? '❤️ Added to wishlist!' : 'Removed from wishlist', isWishlisted ? '#c0392b' : '#666');
+}
+
+function scrollToReviews() {
+  document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'});
+  document.querySelector('[data-bs-target="#tabReviews"]').click();
+}
+
+// ─── BUY NOW PAYMENT ─────────────────────────────────────
+function openBuyNow() {
+  // Fill order summary
+  document.getElementById('payOrderImg').src = currentProduct.imgs[0];
+  document.getElementById('payOrderName').textContent = currentProduct.name;
+  document.getElementById('payOrderPrice').textContent = '₹'+currentProduct.price.toLocaleString('en-IN');
+  // Reset selection
+  selectPayMethod(null);
+  document.getElementById('payModal').classList.add('open');
+}
+
+function closePayModal() {
+  document.getElementById('payModal').classList.remove('open');
+}
+
+function selectPayMethod(method) {
+  // hide all QR panels
+  document.querySelectorAll('.qr-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pay-option-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.pay-radio').forEach(r => r.checked = false);
+  document.getElementById('payConfirmBtn').style.display = 'none';
+  if (!method) return;
+  const card = document.getElementById('opt-'+method);
+  if (card) {
+    card.classList.add('selected');
+    card.querySelector('.pay-radio').checked = true;
+  }
+  const qrPanel = document.getElementById('qr-'+method);
+  if (qrPanel) {
+    qrPanel.classList.add('active');
+    document.getElementById('payConfirmBtn').style.display = 'block';
+    qrPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+}
+
+function confirmPayment() {
+  closePayModal();
+  // Generate order details
+  const orderId = '#KK-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + String(Math.floor(Math.random()*9000)+1000);
+  const eta = new Date(); eta.setDate(eta.getDate()+3);
+  const etaStr = eta.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  // Populate tracking page
+  document.getElementById('trackOrderId').textContent = orderId;
+  document.getElementById('trackETA').textContent = etaStr;
+  document.getElementById('etaSpan').textContent = etaStr;
+  document.getElementById('stepTime1').textContent = new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('trackImg').src = currentProduct.imgs[0];
+  document.getElementById('trackProductName').textContent = currentProduct.name;
+  document.getElementById('trackPrice').textContent = '₹' + (currentProduct.price * qty).toLocaleString('en-IN');
+  document.getElementById('trackOptions').textContent = 'Colour: ' + (document.getElementById('selectedColor').textContent||'Red') + '  |  Qty: ' + qty;
+  const selPayMethod = document.querySelector('.pay-option-card.selected');
+  document.getElementById('trackPayment').textContent = selPayMethod ? selPayMethod.querySelector('.pay-option-label').textContent : 'UPI';
+  // Show tracking page
+  const tp = document.getElementById('trackingPage');
+  tp.style.display = 'block';
+  tp.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTrackingPage() {
+  document.getElementById('trackingPage').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ─── FEEDBACK ─────────────────────────────────────────────
+let selectedEmoji = '';
+function selectEmoji(btn, emoji, label) {
+  document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedEmoji = label;
+}
+
+function toggleFeedbackTag(btn) {
+  btn.classList.toggle('selected');
+}
+
+function submitFeedback() {
+  const text = document.getElementById('feedbackText').value.trim();
+  if (!selectedEmoji) { showToast('Please select a rating emoji!', '#c0392b'); return; }
+  document.getElementById('feedbackCard').style.display = 'none';
+  document.getElementById('feedbackSuccess').style.display = 'block';
+  showToast('<i class="fas fa-heart me-2"></i>Thank you for your feedback!', '#2e7d32');
+}
+
+// ─── REVIEWS ─────────────────────────────────────────────
+function renderReviews() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = REVIEWS.slice(0, reviewsShown).map(r => `
+    <div class="review-card">
+      <div class="reviewer-info">
+        <div class="reviewer-avatar">${r.init}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;font-size:14px">${r.name} <span style="font-weight:400;font-size:12px;color:#aaa">— ${r.city}</span></div>
+          <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+        </div>
+        <div class="text-end flex-shrink-0">
+          <div class="review-date">${r.date}</div>
+          <div class="verified-badge"><i class="fas fa-check-circle me-1"></i>Verified</div>
+        </div>
+      </div>
+      <div class="review-text">${r.text}</div>
+      ${r.photos && r.photos.length ? `<div class="review-photos">${r.photos.map(ph=>`<img src="${ph}" class="review-photo" alt="Review photo" onclick="window.open('${ph}','_blank')">`).join('')}</div>` : ''}
+      <div class="review-helpful">Helpful? <button onclick="this.textContent='✓ Yes (${r.helpful+1})'">👍 Yes (${r.helpful})</button><button>👎 No</button></div>
+    </div>`).join('');
+  document.getElementById('loadMoreBtn').style.display = reviewsShown >= REVIEWS.length ? 'none' : 'block';
+}
+
+function loadMoreReviews() {
+  reviewsShown += 3;
+  renderReviews();
+}
+
+// ─── WRITE REVIEW ─────────────────────────────────────────
+function setRating(n) {
+  selectedRating = n;
+  document.querySelectorAll('#starPicker i').forEach((star, i) => {
+    star.className = i < n ? 'fas fa-star' : 'far fa-star';
+    star.style.color = i < n ? 'var(--gold)' : '#ddd';
+  });
+}
+
+function previewPhotos(input) {
+  const row = document.getElementById('photoPreviewRow');
+  reviewPhotoFiles = Array.from(input.files);
+  row.innerHTML = reviewPhotoFiles.map((f, i) => {
+    const url = URL.createObjectURL(f);
+    return `<div class="photo-preview-item">
+      <img src="${url}" alt="">
+      <button class="remove-photo" onclick="removePhoto(${i})"><i class="fas fa-times"></i></button>
+    </div>`;
+  }).join('');
+}
+
+function removePhoto(idx) {
+  reviewPhotoFiles.splice(idx, 1);
+  const row = document.getElementById('photoPreviewRow');
+  row.innerHTML = reviewPhotoFiles.map((f, i) => {
+    const url = URL.createObjectURL(f);
+    return `<div class="photo-preview-item">
+      <img src="${url}" alt="">
+      <button class="remove-photo" onclick="removePhoto(${i})"><i class="fas fa-times"></i></button>
+    </div>`;
+  }).join('');
+}
+
+function submitReview() {
+  const name = document.getElementById('reviewName').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if (!selectedRating) { showToast('Please select a star rating!', '#c0392b'); return; }
+  if (!name) { showToast('Please enter your name!', '#c0392b'); return; }
+  if (!text) { showToast('Please write your review!', '#c0392b'); return; }
+  // Add to reviews list
+  const photoUrls = reviewPhotoFiles.map(f => URL.createObjectURL(f));
+  REVIEWS.unshift({ name, city:'India', rating: selectedRating, date: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), text, init: name.charAt(0).toUpperCase(), helpful:0, photos: photoUrls });
+  reviewsShown = Math.min(reviewsShown+1, REVIEWS.length);
+  renderReviews();
+  // Reset form
+  document.getElementById('reviewName').value = '';
+  document.getElementById('reviewText').value = '';
+  document.getElementById('photoPreviewRow').innerHTML = '';
+  reviewPhotoFiles = [];
+  setRating(0);
+  showToast('<i class="fas fa-star me-2"></i>Thank you for your review!', '#2e7d32');
+  scrollToReviews();
+}
+
+// ─── RELATED ─────────────────────────────────────────────
+function renderRelated() {
+  const others = SAREES.filter(s => s.id !== currentProduct.id).slice(0,4);
+  document.getElementById('relatedGrid').innerHTML = others.map(s => {
+    const disc = Math.round((1-s.price/s.mrp)*100);
+    return `
+      <div class="col-6 col-md-3">
+        <div class="product-card" onclick="window.location.href='product.html?id=${s.id}'">
+          <div class="card-img-wrap">
+            <img src="${s.imgs[0]}" alt="${s.name}" loading="lazy">
+            ${s.tag ? `<div class="badge-tag">${s.tag}</div>` : ''}
+            <button class="wishlist-btn" onclick="event.stopPropagation();this.classList.toggle('active');this.innerHTML=this.classList.contains('active')?'<i class=\\'fas fa-heart\\'></i>':'<i class=\\'far fa-heart\\'></i>'">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="saree-type">${s.type}</div>
+            <div class="saree-name">${s.name}</div>
+            <div class="d-flex align-items-center gap-2 mt-1">
+              <span class="price">₹${s.price.toLocaleString('en-IN')}</span>
+              <span class="price-old">₹${s.mrp.toLocaleString('en-IN')}</span>
+            </div>
+            <button class="add-cart-btn" onclick="event.stopPropagation();showToast('<i class=\\'fas fa-check-circle me-2\\'></i>Added to cart!','#2e7d32')">Add to Cart</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+function showToast(msg, bg='#2e7d32') {
+  const el = document.createElement('div');
+  el.style.cssText = `background:${bg};color:white;padding:12px 20px;border-radius:10px;font-size:14px;margin-top:8px;box-shadow:0 4px 16px #0004;animation:slideUp .3s ease`;
+  el.innerHTML = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+</script>
+</body>
+</html>
